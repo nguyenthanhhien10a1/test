@@ -23,7 +23,7 @@ const char* tenTrangThai(TrangThaiDon tt){
     case TrangThaiDon::ChoXacNhan: return "Chờ xác nhận";
     case TrangThaiDon::DangDongGoi: return "Đang đóng gói";
     case TrangThaiDon::DongGoiXong: return "Đóng gói xong";
-    case TrangThaiDon::ChoShipper: return "Chờ shipper";
+    case TrangThaiDon::ChoShipper: return "Chờ người giao hàng";
     case TrangThaiDon::DangGiao: return "Đang giao";
     case TrangThaiDon::DaGiao: return "Đã giao";
     case TrangThaiDon::DaHuy: return "Đã hủy";
@@ -42,7 +42,7 @@ const char* tenTrangThai(TrangThaiTien tt){
     return "";
 }
 
-void inDon(const DonHang& don){
+void inThongTinDon(const DonHang& don){
     const auto& nhan = don.getNguoiNhan();
     cout << don.getMaDon() << " | Khách " << don.getMaKhach() << " | "
          << tenTrangThai(don.getTrangThai()) << '\n'
@@ -65,7 +65,7 @@ void inDon(const DonHang& don){
 int chayDuLieuNhom(const char* duongDan){
     ifstream tep(duongDan);
     if (!tep){
-        cerr << "Không mở được file dữ liệu: " << duongDan << '\n';
+        cerr << "Không mở được tệp dữ liệu: " << duongDan << '\n';
         return 1;
     }
 
@@ -75,7 +75,7 @@ int chayDuLieuNhom(const char* duongDan){
          << kq.soDongHopLe << " dòng xử lý thành công, " << kq.soDongLoi << " dòng bị từ chối.\n";
     for (const auto& muc : kq.maDon){
         cout << "\nMã tham chiếu: " << muc.first << '\n';
-        inDon(*quanLy.timDon(muc.second));
+        inThongTinDon(*quanLy.timDon(muc.second));
     }
     return kq.soDongLoi == 0 && !kq.loiDoc ? 0 : 1;
 }
@@ -104,7 +104,7 @@ KQThu taoBanTinThu(const DonHang& don, PhuongThucThanhToan phuongThuc){
 
 bool xuLyVanHanh(QuanLyDonHang& quanLy, const DonHang& don, PhuongThucThanhToan phuongThuc){
     string chon;
-    if (!docDong("1. Đóng gói xong | 2. Chờ shipper | 3. Đang giao | 4. Đã giao (COD kèm phiếu thu): ", chon)){
+    if (!docDong("1. Đóng gói xong | 2. Chờ người giao hàng | 3. Đang giao | 4. Đã giao (COD kèm phiếu thu): ", chon)){
         return false;
     }
     TrangThaiDon moi;
@@ -178,7 +178,7 @@ int main(int argc, char* argv[]){
         return chayDuLieuNhom(argv[2]);
     }
     if (argc != 1){
-        cerr << "Cách dùng: quan_ly_don_hang.exe [--du-lieu <file>]\n";
+        cerr << "Cách dùng: quan_ly_don_hang.exe [--du-lieu <đường-dẫn-tệp>]\n";
         return 2;
     }
     QuanLyDonHang quanLy(QuyDinhHuyDon(2, 7, LY_DO_MAU));
@@ -186,10 +186,10 @@ int main(int argc, char* argv[]){
     uint64_t thuTuYeuCau = 0;
 
     cout << "QUẢN LÝ ĐƠN HÀNG VÀ THANH TOÁN\n"
-         << "Demo mô phỏng kho, vận hành và thanh toán. Ngưỡng thử: 2 lần trong 7 ngày.\n";
+         << "Chạy thử với dữ liệu mẫu của kho, giao hàng và thanh toán. Ngưỡng hủy: 2 lần trong 7 ngày.\n";
     string chon;
     while (docDong("\n1. Tạo đơn mẫu\n2. Xem đơn\n3. Xác nhận (kho mô phỏng đã giữ hàng)\n"
-                   "4. Nhận kết quả thu online\n5. Nhận cập nhật vận hành\n6. Yêu cầu hủy\n"
+                   "4. Nhận kết quả thanh toán trực tuyến\n5. Nhận cập nhật đóng gói và giao hàng\n6. Yêu cầu hủy\n"
                    "7. Nhận kết quả hoàn tiền\n8. Thử gửi lại yêu cầu hoàn tiền\n"
                    "9. Xác nhận hoàn kho mô phỏng\n10. Xem ngưỡng hủy\n0. Thoát\nChọn: ", chon)){
         try {
@@ -242,7 +242,7 @@ int main(int argc, char* argv[]){
             }
             auto pt = dsMaDon.at(ma);
             if (chon == "2"){
-                inDon(*don);
+                inThongTinDon(*don);
             } else if (chon == "3"){
                 inKetQua(quanLy.xacNhanDon(ma, true));
             } else if (chon == "4"){

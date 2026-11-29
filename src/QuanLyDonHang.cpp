@@ -148,12 +148,12 @@ bool trongKy(Time daXuLy, Time luc, int soNgay){
         return false;
     }
     // Hiệu hai mốc rất xa nhau có thể vượt phạm vi kiểu có dấu của đồng hồ.
-    using Tick = make_unsigned_t<Time::duration::rep>;
-    using Khoang = chrono::duration<Tick, Time::duration::period>;
-    using Gio = chrono::duration<Tick, ratio<3600>>;
-    Khoang khoang(static_cast<Tick>(luc.time_since_epoch().count())
-                  - static_cast<Tick>(daXuLy.time_since_epoch().count()));
-    Gio ky(static_cast<Tick>(soNgay) * 24);
+    using NhipDongHo = make_unsigned_t<Time::duration::rep>;
+    using Khoang = chrono::duration<NhipDongHo, Time::duration::period>;
+    using Gio = chrono::duration<NhipDongHo, ratio<3600>>;
+    Khoang khoang(static_cast<NhipDongHo>(luc.time_since_epoch().count())
+                  - static_cast<NhipDongHo>(daXuLy.time_since_epoch().count()));
+    Gio ky(static_cast<NhipDongHo>(soNgay) * 24);
     if (ky > chrono::duration_cast<Gio>(Khoang::max())){
         return true;
     }

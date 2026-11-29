@@ -106,7 +106,7 @@ bool xuLyBanTin(QuanLyDonHang& quanLy, const vector<string>& cot, const string& 
     if (loai == "THU_ONLINE"){
         kiemTraSoCot(cot, 8);
         if (cot[3].rfind("CHUYEN_KHOAN:", 0) != 0 && cot[3].rfind("VI_DIEN_TU:", 0) != 0){
-            throw invalid_argument("Kênh thu online không hợp lệ");
+            throw invalid_argument("Kênh thanh toán trực tuyến không hợp lệ");
         }
         return quanLy.ghiNhanThuTien({maDon, cot[2], cot[3], cot[4], docSo<Tien>(cot[5], "Số tiền thu"),
                                      docCo(cot[6]), docCo(cot[7])});

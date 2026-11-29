@@ -1,6 +1,6 @@
 # Quản lý bán hàng trực tuyến — Đơn hàng và thanh toán
 
-Phần 4 là chương trình console C++17 quản lý đơn hàng, thanh toán COD/chuyển khoản/ví điện tử, hủy tự động, theo dõi ngưỡng hủy và hoàn tiền online.
+Phần 4 là chương trình console C++17 quản lý đơn hàng, thanh toán COD/chuyển khoản/ví điện tử, hủy tự động, theo dõi ngưỡng hủy và hoàn tiền trực tuyến.
 
 ## Biên dịch và chạy
 
@@ -13,12 +13,12 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/ChiTietDonHan
 
 Trong VS Code, dùng **Ctrl+Shift+B** để build. Để chạy bằng **F5**, cài extension C/C++ và GDB của MSYS2 UCRT64. Cấu hình dựa trên thư mục cài MSYS2 mặc định `C:/msys64`. Nếu cài ở vị trí khác, sửa đường dẫn g++ trong `.vscode/tasks.json` và đường dẫn GDB trong `.vscode/launch.json`. Trên Linux cũng có thể dùng hai lệnh trên với g++ và chạy tệp vừa tạo.
 
-## Chạy demo
+## Chạy thử với menu
 
-- **COD**. Chọn mục **1** để tạo đơn COD từ giỏ hàng mẫu. Chọn **3** để ghi nhận kho đã giữ hàng và xác nhận đơn. Dùng mục **5** để gửi lần lượt *Đóng gói xong → Chờ shipper → Đang giao → Đã giao*. Lần cập nhật cuối kèm phiếu thu mẫu. Xem trạng thái đơn và tiền ở mục **2**.
-- **Online**. Tạo đơn chuyển khoản hoặc ví điện tử. Có thể chọn **3** trước để ghi nhớ kết quả giữ kho. Chọn **4** để nhận bản tin thu đã xác thực từ bộ mô phỏng, sau đó chọn **3** để xác nhận. Thử hủy ở mục **6** trước khi giao. Mục **2** hiển thị *Đang hoàn* và việc chờ kho xác nhận hoàn hàng nếu đã giữ kho. Gửi kết quả hoàn tại **7** và xác nhận hoàn kho tại **9**.
-- **Thu muộn**. Tạo đơn online rồi hủy trước khi thu. Chọn **4** cho đơn đã hủy để mô phỏng tiền đến muộn. Đơn vẫn ở *Đã hủy* và khoản thu được chuyển sang luồng hoàn.
-- **Chính sách thử**. Demo dùng ngưỡng **2 lần hủy được chấp nhận trong 7 ngày**, tính theo thời điểm xử lý. Mục **10** hiển thị số lần hủy trong kỳ. Thay giới hạn, số ngày và lý do bằng cấu hình khi tạo `QuyDinhHuyDon`.
+- **COD**. Chọn mục **1** để tạo đơn COD từ giỏ hàng mẫu. Chọn **3** để ghi nhận kho đã giữ hàng và xác nhận đơn. Dùng mục **5** để gửi lần lượt *Đóng gói xong → Chờ người giao hàng → Đang giao → Đã giao*. Lần cập nhật cuối kèm phiếu thu mẫu. Xem trạng thái đơn và tiền ở mục **2**.
+- **Thanh toán trực tuyến**. Tạo đơn chuyển khoản hoặc ví điện tử. Có thể chọn **3** trước để ghi nhớ kết quả giữ kho. Chọn **4** để nhận bản tin thu đã xác thực từ bộ mô phỏng, sau đó chọn **3** để xác nhận. Thử hủy ở mục **6** trước khi giao. Mục **2** hiển thị *Đang hoàn* và việc chờ kho xác nhận hoàn hàng nếu đã giữ kho. Gửi kết quả hoàn tại **7** và xác nhận hoàn kho tại **9**.
+- **Thu muộn**. Tạo đơn thanh toán trực tuyến rồi hủy trước khi thu. Chọn **4** cho đơn đã hủy để mô phỏng tiền đến muộn. Đơn vẫn ở *Đã hủy* và khoản thu được chuyển sang luồng hoàn.
+- **Chính sách thử**. Bản chạy thử dùng ngưỡng **2 lần hủy được chấp nhận trong 7 ngày**, tính theo thời điểm xử lý. Mục **10** hiển thị số lần hủy trong kỳ. Thay giới hạn, số ngày và lý do bằng cấu hình khi tạo `QuyDinhHuyDon`.
 
 ## Chạy với dữ liệu của nhóm
 
@@ -56,19 +56,19 @@ Mỗi lớp nghiệp vụ có một file khai báo trong `include/` và một fi
 | Hủy đơn | `QuyDinhHuyDon`, `YeuCauHuyDon` |
 | Thanh toán | `ThanhToan`, `ThanhToanCOD`, `ThanhToanOnline`, `ThanhToanChuyenKhoan`, `ThanhToanViDienTu` |
 
-Trong bản ghép, dùng `main.cpp` của nhóm. Dùng `KetNoiMoPhong.h/.cpp` làm mẫu nối dữ liệu thật. `DocDuLieuNhom.h/.cpp` và file trong `data/` phục vụ demo bằng dữ liệu mẫu. Thư mục `tests/` chứa chương trình kiểm thử riêng.
+Trong bản ghép, dùng `main.cpp` của nhóm. Dùng `KetNoiMoPhong.h/.cpp` làm mẫu nối dữ liệu thật. `DocDuLieuNhom.h/.cpp` và file trong `data/` dùng để chạy thử với dữ liệu mẫu. Thư mục `tests/` chứa chương trình kiểm thử riêng.
 
 - **Người 3 – Giỏ hàng**. `taoDonTuNguoi3()` trong `src/KetNoiMoPhong.cpp` đọc khách, người nhận, phương thức thanh toán và từng sản phẩm qua getter. Hàm sao chép chi tiết đơn, tính tiền VND và tạo loại thanh toán phù hợp, sau đó chuyển quyền sở hữu bằng `taoDon(std::move(don))`. Khi ghép nguồn thật, ánh xạ `getMaKhachHang()` của giỏ hàng sang mã khách và `getMaSanPham()`, `getTenSanPham()`, `getSoLuong()`, `getDonGia()` sang dữ liệu dòng hàng. Nguồn đặt hàng bổ sung thông tin người nhận và phương thức thanh toán đã chọn.
 - **Kho**. Truyền kết quả giữ hàng từ luồng kho vào `xacNhanDon()`. Nếu `canHoanKho()` trả về `true` sau khi hủy, luồng kho cần hoàn hàng và gọi `ghiNhanHoanKho()` sau khi thành công. Việc gọi lại xác nhận chỉ trả kết quả đã ghi nhận.
 - **Người 5 – Vận hành**. `capNhatTuNguoi5()` gọi `getMaDon()`, `getTrangThaiMoi()`, `getKetQuaThuCOD()`. Nếu bản tin có phiếu thu, bộ chuyển tiếp kiểm tra mã đơn và ghi nhận tiền trước khi cập nhật trạng thái giao. Khi ghép nguồn thật, đổi phần ánh xạ trong bộ chuyển tiếp. Mô-đun này kiểm tra thứ tự trạng thái và lưu kết quả nhận được.
-- **Thanh toán**. `KieuChung.h` định nghĩa `KQThu` và `KQHoan` dùng chung. Kênh mẫu là `COD`, `CHUYEN_KHOAN:<maNganHang>` hoặc `VI_DIEN_TU:<nhaCungCap>`. Luồng tin cậy cần xác thực bản tin trước khi chuyển vào mô-đun. Các mã tài khoản, ví và giao dịch trong demo là dữ liệu mẫu. Callback `GuiYeuCauHoan` có thể mô phỏng việc tiếp nhận yêu cầu thất bại bằng cách trả `false`. Mặc định, kênh mô phỏng tiếp nhận yêu cầu và chờ bản tin hoàn tiền riêng.
+- **Thanh toán**. `KieuChung.h` định nghĩa `KQThu` và `KQHoan` dùng chung. Kênh mẫu là `COD`, `CHUYEN_KHOAN:<maNganHang>` hoặc `VI_DIEN_TU:<nhaCungCap>`. Luồng tin cậy cần xác thực bản tin trước khi chuyển vào mô-đun. Các mã tài khoản, ví và giao dịch trong bản chạy thử là dữ liệu mẫu. Hàm `GuiYeuCauHoan` có thể mô phỏng việc tiếp nhận yêu cầu thất bại bằng cách trả `false`. Mặc định, kênh mô phỏng tiếp nhận yêu cầu và chờ bản tin hoàn tiền riêng.
 - **Gửi lại**. Nếu gửi yêu cầu hoàn thất bại, đơn vẫn đã hủy và tiền vẫn ở *Đã thu*. Gọi `thuLaiYeuCauHoan(maDon)` để gửi lại với cùng mã hoàn. Kết quả hoàn lỗi giữ tiền ở *Đang hoàn* để đối soát. Với yêu cầu hủy gửi lặp, giữ nguyên mã yêu cầu, mã đơn, mã khách, lý do và thời điểm gửi. Cùng mã với nội dung khác trả `TuChoi`; lịch sử của yêu cầu gốc vẫn tra cứu được bằng `timYeuCauHuy()`.
 
-Dữ liệu lưu trong bộ nhớ và mất khi thoát. Demo xử lý tuần tự. Khi chuyển sang lưu trữ thật hoặc đa luồng, cần lưu mã yêu cầu/giao dịch, trạng thái và kết quả bền vững cùng cơ chế cập nhật nguyên tử để chống xử lý trùng.
+Dữ liệu lưu trong bộ nhớ và mất khi thoát. Chương trình xử lý từng bản tin theo thứ tự. Khi chuyển sang lưu trữ thật hoặc đa luồng, cần lưu mã yêu cầu/giao dịch, trạng thái và kết quả bền vững cùng cơ chế cập nhật nguyên tử để chống xử lý trùng.
 
 ## Phong cách mã C++
 
-Dùng `using namespace std;` như trong các bài mẫu. Trong file `.h`, đặt dòng này trong namespace của mô-đun để giới hạn phạm vi khi ghép nhóm.
+Dùng `using namespace std;` như trong các bài mẫu. Đặt tên lớp, hàm và biến bằng tiếng Việt không dấu, chẳng hạn `DonHang`, `inThongTinDon()` và `maDon`. Viết lời nhắc, thông báo và chú thích bằng tiếng Việt có dấu. Trong file `.h`, đặt dòng này trong namespace của mô-đun để giới hạn phạm vi khi ghép nhóm.
 
 ## Mô hình lớp và bốn tính chất OOP
 
