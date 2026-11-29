@@ -4,18 +4,20 @@
 
 namespace banhang {
 
+using namespace std;
+
 class ThanhToanViDienTu final : public ThanhToanOnline {
 private:
-    std::string nhaCungCap, maViNhan;
+    string nhaCungCap, maViNhan;
     GuiYeuCauHoan guiHoan;
 
 protected:
     bool xacMinhGiaoDich(const KQThu& kq) const override;
-    bool yeuCauHoanTien(const std::string& maHoan) override;
+    bool yeuCauHoanTien(const string& maHoan) override;
 
 public:
-    ThanhToanViDienTu(std::string ma, Tien tien, std::string nhaCC,
-                      std::string vi, GuiYeuCauHoan guiHoan = {});
+    ThanhToanViDienTu(string ma, Tien tien, string nhaCC,
+                      string vi, GuiYeuCauHoan guiHoan = {});
 };
 
 }

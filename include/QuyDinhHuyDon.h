@@ -5,16 +5,18 @@
 
 namespace banhang {
 
+using namespace std;
+
 class QuyDinhHuyDon {
 private:
     int soLanToiDa;
     int soNgayXet;
-    std::vector<std::string> dsLyDo;
+    vector<string> dsLyDo;
 
 public:
-    QuyDinhHuyDon(int toiDa, int soNgay, std::vector<std::string> lyDo);
+    QuyDinhHuyDon(int toiDa, int soNgay, vector<string> lyDo);
     bool kiemTraNguong(int soLan) const;
-    bool kiemTraLyDo(const std::string& lyDo) const;
+    bool kiemTraLyDo(const string& lyDo) const;
     int getSoNgayXet() const;
 };
 

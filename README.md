@@ -66,6 +66,10 @@ Trong bản ghép, dùng `main.cpp` của nhóm. Dùng `KetNoiMoPhong.h/.cpp` l�
 
 Dữ liệu lưu trong bộ nhớ và mất khi thoát. Demo xử lý tuần tự. Khi chuyển sang lưu trữ thật hoặc đa luồng, cần lưu mã yêu cầu/giao dịch, trạng thái và kết quả bền vững cùng cơ chế cập nhật nguyên tử để chống xử lý trùng.
 
+## Phong cách mã C++
+
+Dùng `using namespace std;` như trong các bài mẫu. Trong file `.h`, đặt dòng này trong namespace của mô-đun để giới hạn phạm vi khi ghép nhóm.
+
 ## Mô hình lớp và bốn tính chất OOP
 
 ```mermaid

@@ -4,12 +4,14 @@
 
 namespace banhang {
 
+using namespace std;
+
 class ThanhToanCOD final : public ThanhToan {
 private:
-    std::string maPhieuThu;
+    string maPhieuThu;
 
 public:
-    ThanhToanCOD(std::string ma, Tien tien);
+    ThanhToanCOD(string ma, Tien tien);
     bool coTheXacNhan() const override;
     bool ghiNhanThuTien(const KQThu& kq) override;
     bool xuLyKhiHuy() override;

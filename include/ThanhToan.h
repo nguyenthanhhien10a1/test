@@ -5,24 +5,26 @@
 
 namespace banhang {
 
-using GuiYeuCauHoan = std::function<bool(const std::string&, const std::string&, Tien)>;
+using namespace std;
+
+using GuiYeuCauHoan = function<bool(const string&, const string&, Tien)>;
 
 class ThanhToan {
 private:
-    std::string maDon;
+    string maDon;
     Tien soTien;
     TrangThaiTien trangThai = TrangThaiTien::ChuaThu;
 
 protected:
-    ThanhToan(std::string ma, Tien tien);
+    ThanhToan(string ma, Tien tien);
     bool chuyenTrangThaiTien(TrangThaiTien moi);
 
 public:
     virtual ~ThanhToan() = default;
-    const std::string& getMaDon() const;
+    const string& getMaDon() const;
     Tien getSoTien() const;
     TrangThaiTien getTrangThai() const;
-    virtual const std::string& getMaHoanTien() const;
+    virtual const string& getMaHoanTien() const;
     virtual bool coTheXacNhan() const = 0;
     virtual bool ghiNhanThuTien(const KQThu& kq) = 0;
     virtual bool xuLyKhiHuy() = 0;

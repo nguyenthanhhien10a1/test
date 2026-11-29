@@ -5,22 +5,24 @@
 
 namespace banhang {
 
+using namespace std;
+
 class ChiTietDonHang {
 private:
-    std::string maSP, tenSPLucDat;
+    string maSP, tenSPLucDat;
     int soLuong;
     Tien donGiaLucDat;
 
 public:
-    ChiTietDonHang(std::string ma, std::string ten, int sl, Tien gia);
-    const std::string& getMaSP() const;
-    const std::string& getTenSP() const;
+    ChiTietDonHang(string ma, string ten, int sl, Tien gia);
+    const string& getMaSP() const;
+    const string& getTenSP() const;
     int getSoLuong() const;
     Tien getDonGia() const;
     Tien tinhThanhTien() const;
 };
 
-using DSCT = std::vector<ChiTietDonHang>;
+using DSCT = vector<ChiTietDonHang>;
 Tien tinhTongChiTiet(const DSCT& dsChiTiet);
 
 }
