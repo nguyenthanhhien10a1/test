@@ -1,0 +1,25 @@
+# Dữ liệu demo UTF-8. Các cột cách nhau bằng |.
+# Người 3 gửi dữ liệu đặt hàng, kho và người 5 gửi cập nhật theo mã tham chiếu GH-*.
+# COD có phiếu thu kèm lần giao cuối cùng, sau đó người 5 gửi lại cùng bản tin.
+NGUOI3|GH-COD|KH-01|Phan Văn An|0900000001|TP. Hồ Chí Minh|COD|SP-01|Vở|2|15000|SP-02|Bút|1|10000
+KHO|GH-COD|1
+NGUOI5|GH-COD|DongGoiXong
+NGUOI5|GH-COD|ChoShipper
+NGUOI5|GH-COD|DangGiao
+NGUOI5|GH-COD|DaGiao|PT-COD-01|40000|1|1
+NGUOI5|GH-COD|DaGiao|PT-COD-01|40000|1|1
+
+# Đơn chuyển khoản đã thu, hủy trước lúc giao, nhận hoàn tiền và hoàn kho.
+NGUOI3|GH-CK|KH-02|Trần Bảo Ngọc|0900000002|Đà Nẵng|CHUYEN_KHOAN|SP-03|Balo|1|120000
+THU_ONLINE|GH-CK|GD-NH-01|CHUYEN_KHOAN:NH_MAU|TK_MAU|120000|1|1
+KHO|GH-CK|1
+NGUOI5|GH-CK|DongGoiXong
+HUY|GH-CK|YC-CK-01|KH-02|Thay đổi nhu cầu
+HUY|GH-CK|YC-CK-01|KH-02|Thay đổi nhu cầu
+HOAN_TIEN|GH-CK|GD-NH-01|HT-DH-2|120000|1|1
+HOAN_KHO|GH-CK
+
+# Đơn ví hủy khi chưa thu, tiền đến muộn được đưa vào luồng hoàn.
+NGUOI3|GH-VI|KH-03|Lê Gia Minh|0900000003|Cần Thơ|VI_DIEN_TU|SP-04|Thước|3|5000
+HUY|GH-VI|YC-VI-01|KH-03|Đặt nhầm
+THU_ONLINE|GH-VI|GD-VI-01|VI_DIEN_TU:VI_MAU|TAI_KHOAN_VI_MAU|15000|1|1

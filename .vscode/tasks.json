@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build quản lý đơn hàng",
+            "type": "process",
+            "command": "g++",
+            "windows": {
+                "command": "C:/msys64/ucrt64/bin/g++.exe"
+            },
+            "args": [
+                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude",
+                "src/main.cpp", "src/DonHang.cpp", "src/ThanhToan.cpp",
+                "src/QuanLyDonHang.cpp", "src/KetNoiMoPhong.cpp", "src/DocDuLieuNhom.cpp",
+                "-o", "quan_ly_don_hang.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
