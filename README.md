@@ -13,6 +13,8 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/ChiTietDonHan
 
 Trong VS Code, dùng **Ctrl+Shift+B** để build. Để chạy bằng **F5**, cài extension C/C++ và GDB của MSYS2 UCRT64. Cấu hình dựa trên thư mục cài MSYS2 mặc định `C:/msys64`. Nếu cài ở vị trí khác, sửa đường dẫn g++ trong `.vscode/tasks.json` và đường dẫn GDB trong `.vscode/launch.json`. Trên Linux cũng có thể dùng hai lệnh trên với g++ và chạy tệp vừa tạo.
 
+Mở cả thư mục chứa `.vscode`, `include`, `src` và `tests` bằng **File → Open Folder**. Tác vụ `C/C++: g++.exe build active file` của extension chỉ gửi tệp đang mở cho g++. Tác vụ **Build quản lý đơn hàng** biên dịch đầy đủ các tệp cần cho chương trình.
+
 ## Chạy thử với menu
 
 - **COD**. Chọn mục **1** để tạo đơn COD từ giỏ hàng mẫu. Chọn **3** để ghi nhận kho đã giữ hàng và xác nhận đơn. Dùng mục **5** để gửi lần lượt *Đóng gói xong → Chờ người giao hàng → Đang giao → Đã giao*. Lần cập nhật cuối kèm phiếu thu mẫu. Xem trạng thái đơn và tiền ở mục **2**.
@@ -91,6 +93,8 @@ classDiagram
 - **Trừu tượng**. `ThanhToan` khai báo các hàm thuần ảo của luồng thanh toán. `ThanhToanOnline` vẫn trừu tượng vì để các lớp con xác minh giao dịch và tiếp nhận yêu cầu hoàn theo kênh.
 
 ## Kiểm thử
+
+Trong VS Code, nhấn **Ctrl+Shift+P**, chọn **Tasks: Run Task** rồi chọn **Chạy kiểm thử đơn hàng**. Tác vụ này biên dịch bộ kiểm thử với `-Iinclude`, liên kết các tệp nghiệp vụ và chạy từ thư mục gốc để đọc được dữ liệu mẫu.
 
 ```sh
 g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/ChiTietDonHang.cpp src/DonHang.cpp src/QuanLyDonHang.cpp src/QuyDinhHuyDon.cpp src/YeuCauHuyDon.cpp src/ThanhToan.cpp src/ThanhToanCOD.cpp src/ThanhToanOnline.cpp src/ThanhToanChuyenKhoan.cpp src/ThanhToanViDienTu.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp tests/kiem_thu.cpp -o kiem_thu_don_hang.exe

@@ -25,6 +25,39 @@
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "Biên dịch kiểm thử đơn hàng",
+            "type": "process",
+            "command": "g++",
+            "windows": {
+                "command": "C:/msys64/ucrt64/bin/g++.exe"
+            },
+            "args": [
+                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude",
+                "tests/kiem_thu.cpp", "src/ChiTietDonHang.cpp", "src/DonHang.cpp",
+                "src/QuanLyDonHang.cpp", "src/QuyDinhHuyDon.cpp", "src/YeuCauHuyDon.cpp",
+                "src/ThanhToan.cpp", "src/ThanhToanCOD.cpp", "src/ThanhToanOnline.cpp",
+                "src/ThanhToanChuyenKhoan.cpp", "src/ThanhToanViDienTu.cpp",
+                "src/KetNoiMoPhong.cpp", "src/DocDuLieuNhom.cpp",
+                "-o", "kiem_thu_don_hang.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": "build"
+        },
+        {
+            "label": "Chạy kiểm thử đơn hàng",
+            "type": "process",
+            "command": "${workspaceFolder}/kiem_thu_don_hang.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Biên dịch kiểm thử đơn hàng",
+            "problemMatcher": [],
+            "group": "test"
         }
     ]
 }
