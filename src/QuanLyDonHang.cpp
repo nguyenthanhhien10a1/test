@@ -1,6 +1,5 @@
 #include "QuanLyDonHang.h"
 
-#include <algorithm>
 #include <limits>
 #include <stdexcept>
 #include <type_traits>
@@ -9,45 +8,6 @@
 using namespace std;
 
 namespace banhang {
-
-QuyDinhHuyDon::QuyDinhHuyDon(int toiDa, int soNgay, vector<string> lyDo)
-    : soLanToiDa(toiDa), soNgayXet(soNgay), dsLyDo(move(lyDo)){
-    if (soLanToiDa < 0 || soNgayXet <= 0 || dsLyDo.empty()
-        || any_of(dsLyDo.begin(), dsLyDo.end(), [](const string& lyDo){
-            return lyDo.find_first_not_of(" \t\r\n") == string::npos;
-        })){
-        throw invalid_argument("Cấu hình hủy đơn không hợp lệ");
-    }
-}
-
-bool QuyDinhHuyDon::kiemTraNguong(int soLan) const {
-    return soLan >= 0 && soLan < soLanToiDa;
-}
-
-bool QuyDinhHuyDon::kiemTraLyDo(const string& lyDo) const {
-    return find(dsLyDo.begin(), dsLyDo.end(), lyDo) != dsLyDo.end();
-}
-
-int QuyDinhHuyDon::getSoNgayXet() const { return soNgayXet; }
-
-YeuCauHuyDon::YeuCauHuyDon(string maYC, string don, string kh, string lyDoHuy, Time luc)
-    : maYeuCau(move(maYC)), maDon(move(don)), maKhach(move(kh)),
-      lyDo(move(lyDoHuy)), thoiDiemGui(luc){
-    if (maYeuCau.find_first_not_of(" \t\r\n") == string::npos){
-        throw invalid_argument("Thiếu mã yêu cầu hủy");
-    }
-}
-
-void YeuCauHuyDon::ghiNhanKetQua(KetQuaHuy kq, string lyDoTuChoi, Time luc){
-    ketQua = kq;
-    nguyenNhanTuChoi = move(lyDoTuChoi);
-    thoiDiemXuLy = luc;
-}
-
-const string& YeuCauHuyDon::getMaDon() const { return maDon; }
-const string& YeuCauHuyDon::getMaKhach() const { return maKhach; }
-KetQuaHuy YeuCauHuyDon::getKetQua() const { return ketQua; }
-const string& YeuCauHuyDon::getNguyenNhanTuChoi() const { return nguyenNhanTuChoi; }
 
 QuanLyDonHang::QuanLyDonHang(QuyDinhHuyDon qd) : quyDinhHuy(move(qd)){}
 

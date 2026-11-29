@@ -7,7 +7,7 @@ Phần 4 là chương trình console C++17 quản lý đơn hàng, thanh toán C
 Mở thư mục gốc của kho trong VS Code. Trên Windows, dùng terminal MSYS2 UCRT64 hoặc đặt `C:\msys64\ucrt64\bin` trong `PATH` của terminal VS Code. Lệnh dưới đây chạy được trong terminal UCRT64 và PowerShell khi `g++` đã có trong `PATH`.
 
 ```sh
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/DonHang.cpp src/ThanhToan.cpp src/QuanLyDonHang.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp -o quan_ly_don_hang.exe
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/ChiTietDonHang.cpp src/DonHang.cpp src/QuanLyDonHang.cpp src/QuyDinhHuyDon.cpp src/YeuCauHuyDon.cpp src/ThanhToan.cpp src/ThanhToanCOD.cpp src/ThanhToanOnline.cpp src/ThanhToanChuyenKhoan.cpp src/ThanhToanViDienTu.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp -o quan_ly_don_hang.exe
 ./quan_ly_don_hang.exe
 ```
 
@@ -48,6 +48,16 @@ Mỗi lượt chạy bắt đầu với danh sách đơn mới và dùng chung m
 
 ## Ghép các phần của nhóm
 
+Mỗi lớp nghiệp vụ có một file khai báo trong `include/` và một file phần thân trong `src/`, cùng tên với lớp. Khi ghép nhóm, lấy các cặp file sau và header dùng chung `include/KieuChung.h`.
+
+| Nhóm | Tên lớp và tên cặp file `.h` / `.cpp` |
+| --- | --- |
+| Đơn hàng | `ChiTietDonHang`, `DonHang`, `QuanLyDonHang` |
+| Hủy đơn | `QuyDinhHuyDon`, `YeuCauHuyDon` |
+| Thanh toán | `ThanhToan`, `ThanhToanCOD`, `ThanhToanOnline`, `ThanhToanChuyenKhoan`, `ThanhToanViDienTu` |
+
+Trong bản ghép, dùng `main.cpp` của nhóm. Dùng `KetNoiMoPhong.h/.cpp` làm mẫu nối dữ liệu thật. `DocDuLieuNhom.h/.cpp` và file trong `data/` phục vụ demo bằng dữ liệu mẫu. Thư mục `tests/` chứa chương trình kiểm thử riêng.
+
 - **Người 3 – Giỏ hàng**. `taoDonTuNguoi3()` trong `src/KetNoiMoPhong.cpp` đọc khách, người nhận, phương thức thanh toán và từng sản phẩm qua getter. Hàm sao chép chi tiết đơn, tính tiền VND và tạo loại thanh toán phù hợp, sau đó chuyển quyền sở hữu bằng `taoDon(std::move(don))`. Khi ghép nguồn thật, ánh xạ `getMaKhachHang()` của giỏ hàng sang mã khách và `getMaSanPham()`, `getTenSanPham()`, `getSoLuong()`, `getDonGia()` sang dữ liệu dòng hàng. Nguồn đặt hàng bổ sung thông tin người nhận và phương thức thanh toán đã chọn.
 - **Kho**. Truyền kết quả giữ hàng từ luồng kho vào `xacNhanDon()`. Nếu `canHoanKho()` trả về `true` sau khi hủy, luồng kho cần hoàn hàng và gọi `ghiNhanHoanKho()` sau khi thành công. Việc gọi lại xác nhận chỉ trả kết quả đã ghi nhận.
 - **Người 5 – Vận hành**. `capNhatTuNguoi5()` gọi `getMaDon()`, `getTrangThaiMoi()`, `getKetQuaThuCOD()`. Nếu bản tin có phiếu thu, bộ chuyển tiếp kiểm tra mã đơn và ghi nhận tiền trước khi cập nhật trạng thái giao. Khi ghép nguồn thật, đổi phần ánh xạ trong bộ chuyển tiếp. Mô-đun này kiểm tra thứ tự trạng thái và lưu kết quả nhận được.
@@ -79,7 +89,7 @@ classDiagram
 ## Kiểm thử
 
 ```sh
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/DonHang.cpp src/ThanhToan.cpp src/QuanLyDonHang.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp tests/kiem_thu.cpp -o kiem_thu_don_hang.exe
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/ChiTietDonHang.cpp src/DonHang.cpp src/QuanLyDonHang.cpp src/QuyDinhHuyDon.cpp src/YeuCauHuyDon.cpp src/ThanhToan.cpp src/ThanhToanCOD.cpp src/ThanhToanOnline.cpp src/ThanhToanChuyenKhoan.cpp src/ThanhToanViDienTu.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp tests/kiem_thu.cpp -o kiem_thu_don_hang.exe
 ./kiem_thu_don_hang.exe
 ```
 

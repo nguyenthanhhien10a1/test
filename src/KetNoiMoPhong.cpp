@@ -1,4 +1,7 @@
 #include "KetNoiMoPhong.h"
+#include "ThanhToanCOD.h"
+#include "ThanhToanChuyenKhoan.h"
+#include "ThanhToanViDienTu.h"
 
 #include <stdexcept>
 

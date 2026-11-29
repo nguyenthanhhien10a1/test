@@ -10,8 +10,11 @@
             },
             "args": [
                 "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude",
-                "src/main.cpp", "src/DonHang.cpp", "src/ThanhToan.cpp",
-                "src/QuanLyDonHang.cpp", "src/KetNoiMoPhong.cpp", "src/DocDuLieuNhom.cpp",
+                "src/main.cpp", "src/ChiTietDonHang.cpp", "src/DonHang.cpp",
+                "src/QuanLyDonHang.cpp", "src/QuyDinhHuyDon.cpp", "src/YeuCauHuyDon.cpp",
+                "src/ThanhToan.cpp", "src/ThanhToanCOD.cpp", "src/ThanhToanOnline.cpp",
+                "src/ThanhToanChuyenKhoan.cpp", "src/ThanhToanViDienTu.cpp",
+                "src/KetNoiMoPhong.cpp", "src/DocDuLieuNhom.cpp",
                 "-o", "quan_ly_don_hang.exe"
             ],
             "options": {

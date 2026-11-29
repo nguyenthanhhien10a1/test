@@ -1,6 +1,5 @@
 #include "DonHang.h"
 
-#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -19,37 +18,6 @@ bool soDienThoaiHopLe(const string& so){
         && so.find_first_not_of("0123456789+().- \t") == string::npos;
 }
 
-}
-
-ChiTietDonHang::ChiTietDonHang(string ma, string ten, int sl, Tien gia)
-    : maSP(move(ma)), tenSPLucDat(move(ten)), soLuong(sl), donGiaLucDat(gia){
-    if (!coNoiDung(maSP) || !coNoiDung(tenSPLucDat) || soLuong <= 0 || donGiaLucDat < 0){
-        throw invalid_argument("Chi tiết sản phẩm không hợp lệ");
-    }
-}
-
-const string& ChiTietDonHang::getMaSP() const { return maSP; }
-const string& ChiTietDonHang::getTenSP() const { return tenSPLucDat; }
-int ChiTietDonHang::getSoLuong() const { return soLuong; }
-Tien ChiTietDonHang::getDonGia() const { return donGiaLucDat; }
-
-Tien ChiTietDonHang::tinhThanhTien() const {
-    if (donGiaLucDat > numeric_limits<Tien>::max() / soLuong){
-        throw overflow_error("Thành tiền vượt phạm vi int64_t");
-    }
-    return donGiaLucDat * soLuong;
-}
-
-Tien tinhTongChiTiet(const DSCT& dsChiTiet){
-    Tien tong = 0;
-    for (const auto& ct : dsChiTiet){
-        Tien tien = ct.tinhThanhTien();
-        if (tien > numeric_limits<Tien>::max() - tong){
-            throw overflow_error("Tổng tiền vượt phạm vi int64_t");
-        }
-        tong += tien;
-    }
-    return tong;
 }
 
 DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhToan> tt)

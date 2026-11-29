@@ -1,4 +1,5 @@
 #include "DocDuLieuNhom.h"
+#include "ThanhToanCOD.h"
 
 #include <fstream>
 #include <iostream>
