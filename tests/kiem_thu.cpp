@@ -1,4 +1,7 @@
 #include "DocDuLieuNhom.h"
+#include "GioHangCaNhan.h"
+#include "GioHangMuaNgay.h"
+#include <cmath>
 #include "ThanhToanCOD.h"
 
 #include <fstream>
@@ -42,12 +45,12 @@ QuanLyDonHang quanLyMau(int gioiHan = 2, int soNgay = 7){
     return QuanLyDonHang(QuyDinhHuyDon(gioiHan, soNgay, {LY_DO}));
 }
 
-DuLieuDatHangNguoi3 nguonMau(PT pt = PT::COD, const string& maKhach = "KH"){
-    return {maKhach, NGUOI_NHAN, {{"SP1", "Vở", 2, 15000}, {"SP2", "Bút", 1, 10000}}, pt};
+DuLieuDatHangTuGio nguonMau(){
+    return {"GH", "KH", {{"SP1", "Vở", 2, 15000}, {"SP2", "Bút", 1, 10000}}, 40000};
 }
 
 string taoDonMau(QuanLyDonHang& ql, PT pt = PT::COD){
-    return taoDonTuNguoi3(ql, nguonMau(pt), CUA_HANG);
+    return taoDonTuNguoi3(ql, nguonMau(), NGUOI_NHAN, pt, CUA_HANG);
 }
 
 KQThu thuMau(const string& ma, PT pt = PT::COD){
@@ -76,9 +79,9 @@ void duaDenDangGiao(QuanLyDonHang& ql, const string& ma){
 void taoDonVaBanChup(){
     auto ql = quanLyMau();
     auto nguon = nguonMau();
-    auto ma = taoDonTuNguoi3(ql, nguon, CUA_HANG);
+    auto ma = taoDonTuNguoi3(ql, nguon, NGUOI_NHAN, PT::COD, CUA_HANG);
     auto maKhac = taoDonMau(ql, PT::ViDienTu);
-    nguon = DuLieuDatHangNguoi3("MOI", {"B", "0901", "Huế"}, {{"SP1", "Tên mới", 1, 1}}, PT::COD);
+    nguon = {"GH-MOI", "MOI", {{"SP1", "Tên mới", 1, 1}}, 1};
     const auto* don = ql.timDon(ma);
     KIEM_TRA(don && ma != maKhac);
     KIEM_TRA(don->getMaKhach() == "KH" && don->getNguoiNhan().hoTen == NGUOI_NHAN.hoTen);
@@ -87,6 +90,81 @@ void taoDonVaBanChup(){
     KIEM_TRA(ct.getTenSP() == "Vở" && ct.getMaSP() == "SP1" && ct.getSoLuong() == 2);
     KIEM_TRA(ct.getDonGia() == 15000 && ct.tinhThanhTien() == 30000);
     KIEM_TRA(don->getThanhToan().getMaDon() == ma && don->getThanhToan().getSoTien() == TONG);
+}
+
+void ketNoiHaiLoaiGioHang(){
+    auto ql = quanLyMau();
+    QuyenGioHang quyen{"KH-03", true};
+    int tonKho = 10;
+    auto danhMuc = [&](const string& maSanPham, ThongTinSanPhamGioHang& sanPham){
+        if (maSanPham == "SP1"){
+            sanPham = {"Vở", 15000, tonKho, 0};
+        } else if (maSanPham == "SP2"){
+            sanPham = {"Bút", 10000, tonKho, 1};
+        } else {
+            return false;
+        }
+        return true;
+    };
+    GioHangCaNhan gio("GH-CN", quyen.maKhachHang, danhMuc);
+    gio.themSanPham(quyen, "SP1", 1);
+    gio.themSanPham(quyen, "SP1", 1);
+    gio.themSanPham(quyen, "SP2", 1);
+    string maDon;
+    NguoiNhan nguoiNhan = NGUOI_NHAN;
+    TaoDonTuGioHang nhanDon = [&](const DuLieuDatHangTuGio& duLieu){
+        maDon = taoDonTuNguoi3(ql, duLieu, nguoiNhan, PT::ChuyenKhoan, CUA_HANG);
+        return true;
+    };
+    phaiBaoLoi<logic_error>([&]{ gio.datHang({"KH-KHAC", true}, nhanDon); });
+    tonKho = 0;
+    phaiBaoLoi<logic_error>([&]{ gio.datHang(quyen, nhanDon); });
+    KIEM_TRA(maDon.empty() && !ql.timDon("DH-1"));
+    tonKho = 10;
+    nguoiNhan.diaChi.clear();
+    phaiBaoLoi<invalid_argument>([&]{ gio.datHang(quyen, nhanDon); });
+    KIEM_TRA(maDon.empty() && gio.tinhTongTien(quyen) == TONG);
+    nguoiNhan = NGUOI_NHAN;
+    KIEM_TRA(gio.datHang(quyen, nhanDon));
+    const auto* don = ql.timDon(maDon);
+    KIEM_TRA(don && don->getMaGioHang() == "GH-CN" && don->getMaKhach() == gio.getMaKhachHang());
+    KIEM_TRA(gio.tinhTongTien(quyen) == 0 && don->tinhTongTien() == TONG);
+    KIEM_TRA(don->getChiTiet().size() == 2 && don->getChiTiet()[0].getSoLuong() == 2);
+    KIEM_TRA(don->getChiTiet()[1].getMaSP() == "SP2" && don->getChiTiet()[1].getTenSP() == "Bút");
+    KIEM_TRA(!ql.xacNhanDon(maDon, true) && ql.ghiNhanThuTien(thuMau(maDon, PT::ChuyenKhoan)));
+    KIEM_TRA(ql.xacNhanDon(maDon, true));
+
+    GioHangMuaNgay muaNgay("GH-MN", quyen.maKhachHang, danhMuc);
+    muaNgay.themSanPham(quyen, "SP2", 1);
+    KIEM_TRA(muaNgay.xacNhanMuaNgay(quyen, nhanDon));
+    const auto* donMuaNgay = ql.timDon(maDon);
+    KIEM_TRA(donMuaNgay && donMuaNgay != don && donMuaNgay->getMaGioHang() == "GH-MN");
+    KIEM_TRA(donMuaNgay->tinhTongTien() == 10000);
+    phaiBaoLoi<logic_error>([&]{ muaNgay.xacNhanMuaNgay(quyen, nhanDon); });
+}
+
+void doiChieuTienTuGio(){
+    auto ql = quanLyMau();
+    auto nguon = nguonMau();
+    auto nhan = [&]{ return taoDonTuNguoi3(ql, nguon, NGUOI_NHAN, PT::COD, CUA_HANG); };
+    for (double gia : {1.5, -1.0, numeric_limits<double>::infinity(),
+                       numeric_limits<double>::quiet_NaN()}){
+        nguon.chiTiet[0].donGia = gia;
+        phaiBaoLoi<invalid_argument>(nhan);
+    }
+    nguon.chiTiet[0].donGia = ldexp(1.0, 63);
+    phaiBaoLoi<overflow_error>(nhan);
+    nguon = nguonMau();
+    nguon.tongTien = TONG - 1;
+    phaiBaoLoi<invalid_argument>(nhan);
+    nguon.tongTien = numeric_limits<double>::infinity();
+    phaiBaoLoi<invalid_argument>(nhan);
+    nguon = {"GH", "KH", {{"A", "Sản phẩm A", 1, ldexp(1.0, 53)}, {"B", "B", 1, 1}},
+             ldexp(1.0, 53)};
+    phaiBaoLoi<invalid_argument>(nhan);
+    KIEM_TRA(!ql.timDon("DH-1"));
+    nguon = {"GH", "KH", {{"SP", "Sản phẩm tặng", 1, 0}}, 0};
+    KIEM_TRA(ql.timDon(nhan())->tinhTongTien() == 0);
 }
 
 void dauVaoVaTranTien(){
@@ -101,11 +179,11 @@ void dauVaoVaTranTien(){
     phaiBaoLoi<invalid_argument>([&]{ tao("DH", "KH", {"A", "abc", "Huế"}); });
     phaiBaoLoi<invalid_argument>([&]{ tao("DH", "KH", {"A", "abc1", "Huế"}); });
     phaiBaoLoi<invalid_argument>([&]{ tao("DH", "KH", {"A", "0901", ""}); });
-    for (const auto& ds : vector<vector<DongHangNguoi3>>{
+    for (const auto& ds : vector<vector<DongDatHangTuGio>>{
             {}, {{"", "Vở", 1, 10}}, {{"SP", "", 1, 10}}, {{"SP", "Vở", 0, 10}},
             {{"SP", "Vở", -1, 10}}, {{"SP", "Vở", 1, -1}}}){
         phaiBaoLoi<invalid_argument>([&]{
-            taoDonTuNguoi3(ql, {"KH", NGUOI_NHAN, ds, PT::COD}, CUA_HANG);
+            taoDonTuNguoi3(ql, {"GH", "KH", ds, 0}, NGUOI_NHAN, PT::COD, CUA_HANG);
         });
     }
     phaiBaoLoi<invalid_argument>([&]{ DonHang("DH", "KH", NGUOI_NHAN, ct, nullptr); });
@@ -271,8 +349,8 @@ void hoanOnline(){
         maDaGui.push_back(ma);
         return maDaGui.size() > 1;
     };
-    auto chuaThu = taoDonTuNguoi3(ql, nguonMau(PT::ChuyenKhoan), cauHinh);
-    auto daThu = taoDonTuNguoi3(ql, nguonMau(PT::ChuyenKhoan), cauHinh);
+    auto chuaThu = taoDonTuNguoi3(ql, nguonMau(), NGUOI_NHAN, PT::ChuyenKhoan, cauHinh);
+    auto daThu = taoDonTuNguoi3(ql, nguonMau(), NGUOI_NHAN, PT::ChuyenKhoan, cauHinh);
     const auto& tt = ql.timDon(daThu)->getThanhToan();
     auto thu = thuMau(daThu, PT::ChuyenKhoan);
     KIEM_TRA(ql.ghiNhanThuTien(thu));
@@ -322,7 +400,7 @@ void thuMuon(){
         ++lanGui;
         return true;
     };
-    auto ma = taoDonTuNguoi3(ql, nguonMau(PT::ViDienTu), cauHinh);
+    auto ma = taoDonTuNguoi3(ql, nguonMau(), NGUOI_NHAN, PT::ViDienTu, cauHinh);
     const auto* don = ql.timDon(ma);
     KIEM_TRA(ql.xuLyYeuCauHuy({"Y", ma, "KH", LY_DO, MOC}, MOC) == Huy::ChapNhan);
     auto dung = thuMau(ma, PT::ViDienTu);
@@ -473,7 +551,9 @@ void duLieuNhieuDon(){
 
 int main(){
     const pair<const char*, void(*)()> dsThu[] = {
-        {"Tạo đơn từ getter và giữ bản chụp", taoDonVaBanChup},
+        {"Tạo đơn từ dữ liệu giỏ và giữ bản chụp", taoDonVaBanChup},
+        {"Đặt hàng từ giỏ cá nhân và giỏ mua ngay của thành viên 3", ketNoiHaiLoaiGioHang},
+        {"Chuyển đơn giá và đối chiếu tổng tiền của giỏ", doiChieuTienTuGio},
         {"Từ chối đầu vào sai và tràn tiền", dauVaoVaTranTien},
         {"Xác nhận COD và online", xacNhan},
         {"Chuỗi trạng thái từ người 5", vanHanh},

@@ -1,4 +1,5 @@
 #include "DocDuLieuNhom.h"
+#include "GioHangCaNhan.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -17,6 +18,18 @@ namespace {
 const string MA_KHACH_MAU = "KH-01";
 const vector<string> LY_DO_MAU = {"Đặt nhầm", "Thay đổi nhu cầu"};
 const CauHinhCuaHang CUA_HANG_MAU{"NH_MAU", "TK_MAU", "VI_MAU", "TAI_KHOAN_VI_MAU"};
+
+bool traCuuSanPhamMau(const string& maSanPham, ThongTinSanPhamGioHang& sanPham){
+    if (maSanPham == "SP-01"){
+        sanPham = {"Vở", 15000, 10, 0};
+        return true;
+    }
+    if (maSanPham == "SP-02"){
+        sanPham = {"Bút", 10000, 5, 2};
+        return true;
+    }
+    return false;
+}
 
 const char* tenTrangThai(TrangThaiDon tt){
     switch (tt){
@@ -48,6 +61,7 @@ void inThongTinDon(const DonHang& don){
          << tenTrangThai(don.getTrangThai()) << '\n'
          << "Người nhận: " << nhan.hoTen << " | " << nhan.soDienThoai
          << " | " << nhan.diaChi << '\n';
+    cout << "Mã giỏ hàng: " << don.getMaGioHang() << '\n';
     for (const auto& ct : don.getChiTiet()){
         cout << "  " << ct.getMaSP() << " - " << ct.getTenSP() << " x " << ct.getSoLuong()
              << " @ " << ct.getDonGia() << " VND\n";
@@ -207,11 +221,22 @@ int main(int argc, char* argv[]){
                 }
                 auto pt = kenh == "1" ? PhuongThucThanhToan::COD
                     : kenh == "2" ? PhuongThucThanhToan::ChuyenKhoan : PhuongThucThanhToan::ViDienTu;
-                DuLieuDatHangNguoi3 datHang(MA_KHACH_MAU, {"Phan Văn A", "0900000000", "TP. Hồ Chí Minh"},
-                    {{"SP-01", "Vở", 2, 15000}, {"SP-02", "Bút", 1, 10000}}, pt);
-                string ma = taoDonTuNguoi3(quanLy, datHang, CUA_HANG_MAU);
+                QuyenGioHang quyen{MA_KHACH_MAU, true};
+                GioHangCaNhan gio("GH-KH-01", quyen.maKhachHang, traCuuSanPhamMau);
+                gio.themSanPham(quyen, "SP-01", 2);
+                gio.themSanPham(quyen, "SP-02", 1);
+                NguoiNhan nguoiNhan{"Phan Văn A", "0900000000", "TP. Hồ Chí Minh"};
+                string ma;
+                bool daDat = gio.datHang(quyen, [&](const DuLieuDatHangTuGio& duLieu){
+                    ma = taoDonTuNguoi3(quanLy, duLieu, nguoiNhan, pt, CUA_HANG_MAU);
+                    return true;
+                });
+                if (!daDat){
+                    cout << "Giỏ hàng chưa được đặt.\n";
+                    continue;
+                }
                 dsMaDon.emplace(ma, pt);
-                cout << "Đã tạo " << ma << " từ dữ liệu mẫu người 3.\n";
+                cout << "Đã tạo " << ma << " từ giỏ hàng của khách.\n";
                 continue;
             }
             if (chon == "10"){

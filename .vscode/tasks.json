@@ -9,12 +9,16 @@
                 "command": "C:/msys64/ucrt64/bin/g++.exe"
             },
             "args": [
-                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude",
+                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "-Igio_hang",
                 "src/main.cpp", "src/ChiTietDonHang.cpp", "src/DonHang.cpp",
                 "src/QuanLyDonHang.cpp", "src/QuyDinhHuyDon.cpp", "src/YeuCauHuyDon.cpp",
                 "src/ThanhToan.cpp", "src/ThanhToanCOD.cpp", "src/ThanhToanOnline.cpp",
                 "src/ThanhToanChuyenKhoan.cpp", "src/ThanhToanViDienTu.cpp",
                 "src/KetNoiMoPhong.cpp", "src/DocDuLieuNhom.cpp",
+                "src/NhanDonTuGioHang.cpp",
+                "gio_hang/ChiTietGioHang.cpp", "gio_hang/ChiTietGioHangGioiHan.cpp",
+                "gio_hang/ChiTietGioHangThuong.cpp", "gio_hang/GioHang.cpp",
+                "gio_hang/GioHangCaNhan.cpp", "gio_hang/GioHangMuaNgay.cpp",
                 "-o", "quan_ly_don_hang.exe"
             ],
             "options": {
@@ -34,12 +38,16 @@
                 "command": "C:/msys64/ucrt64/bin/g++.exe"
             },
             "args": [
-                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude",
+                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "-Igio_hang",
                 "tests/kiem_thu.cpp", "src/ChiTietDonHang.cpp", "src/DonHang.cpp",
                 "src/QuanLyDonHang.cpp", "src/QuyDinhHuyDon.cpp", "src/YeuCauHuyDon.cpp",
                 "src/ThanhToan.cpp", "src/ThanhToanCOD.cpp", "src/ThanhToanOnline.cpp",
                 "src/ThanhToanChuyenKhoan.cpp", "src/ThanhToanViDienTu.cpp",
                 "src/KetNoiMoPhong.cpp", "src/DocDuLieuNhom.cpp",
+                "src/NhanDonTuGioHang.cpp",
+                "gio_hang/ChiTietGioHang.cpp", "gio_hang/ChiTietGioHangGioiHan.cpp",
+                "gio_hang/ChiTietGioHangThuong.cpp", "gio_hang/GioHang.cpp",
+                "gio_hang/GioHangCaNhan.cpp", "gio_hang/GioHangMuaNgay.cpp",
                 "-o", "kiem_thu_don_hang.exe"
             ],
             "options": {

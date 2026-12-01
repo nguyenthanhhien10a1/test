@@ -7,7 +7,7 @@ Phần 4 là chương trình console C++17 quản lý đơn hàng, thanh toán C
 Mở thư mục gốc của kho trong VS Code. Trên Windows, dùng terminal MSYS2 UCRT64 hoặc đặt `C:\msys64\ucrt64\bin` trong `PATH` của terminal VS Code. Lệnh dưới đây chạy được trong terminal UCRT64 và PowerShell khi `g++` đã có trong `PATH`.
 
 ```sh
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/ChiTietDonHang.cpp src/DonHang.cpp src/QuanLyDonHang.cpp src/QuyDinhHuyDon.cpp src/YeuCauHuyDon.cpp src/ThanhToan.cpp src/ThanhToanCOD.cpp src/ThanhToanOnline.cpp src/ThanhToanChuyenKhoan.cpp src/ThanhToanViDienTu.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp -o quan_ly_don_hang.exe
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -Igio_hang src/main.cpp src/ChiTietDonHang.cpp src/DonHang.cpp src/QuanLyDonHang.cpp src/QuyDinhHuyDon.cpp src/YeuCauHuyDon.cpp src/ThanhToan.cpp src/ThanhToanCOD.cpp src/ThanhToanOnline.cpp src/ThanhToanChuyenKhoan.cpp src/ThanhToanViDienTu.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp src/NhanDonTuGioHang.cpp gio_hang/ChiTietGioHang.cpp gio_hang/ChiTietGioHangGioiHan.cpp gio_hang/ChiTietGioHangThuong.cpp gio_hang/GioHang.cpp gio_hang/GioHangCaNhan.cpp gio_hang/GioHangMuaNgay.cpp -o quan_ly_don_hang.exe
 ./quan_ly_don_hang.exe
 ```
 
@@ -58,9 +58,30 @@ Mỗi lớp nghiệp vụ có một file khai báo trong `include/` và một fi
 | Hủy đơn | `QuyDinhHuyDon`, `YeuCauHuyDon` |
 | Thanh toán | `ThanhToan`, `ThanhToanCOD`, `ThanhToanOnline`, `ThanhToanChuyenKhoan`, `ThanhToanViDienTu` |
 
-Trong bản ghép, dùng `main.cpp` của nhóm. Dùng `KetNoiMoPhong.h/.cpp` làm mẫu nối dữ liệu thật. `DocDuLieuNhom.h/.cpp` và file trong `data/` dùng để chạy thử với dữ liệu mẫu. Thư mục `tests/` chứa chương trình kiểm thử riêng.
+Trong bản ghép, dùng `main.cpp` của nhóm. Ghép phần giỏ hàng qua `NhanDonTuGioHang.h/.cpp`; phần vận hành hiện dùng `KetNoiMoPhong.h/.cpp`. `DocDuLieuNhom.h/.cpp` và file trong `data/` dùng để chạy thử với dữ liệu mẫu. Thư mục `tests/` chứa chương trình kiểm thử riêng.
 
-- **Người 3 – Giỏ hàng**. `taoDonTuNguoi3()` trong `src/KetNoiMoPhong.cpp` đọc khách, người nhận, phương thức thanh toán và từng sản phẩm qua getter. Hàm sao chép chi tiết đơn, tính tiền VND và tạo loại thanh toán phù hợp, sau đó chuyển quyền sở hữu bằng `taoDon(std::move(don))`. Khi ghép nguồn thật, ánh xạ `getMaKhachHang()` của giỏ hàng sang mã khách và `getMaSanPham()`, `getTenSanPham()`, `getSoLuong()`, `getDonGia()` sang dữ liệu dòng hàng. Nguồn đặt hàng bổ sung thông tin người nhận và phương thức thanh toán đã chọn.
+### Nhận dữ liệu từ giỏ hàng của thành viên 3
+
+Phần 3 nằm trong `gio_hang/`. Hai phần dùng chung `KetNoiGioHang.h` của thành viên 3. Phần 4 khai báo hàm nhận đơn trong `NhanDonTuGioHang.h`. Nếu dự án nhóm đã có các tệp của phần 3, trỏ đường dẫn include đến thư mục đó và biên dịch mỗi tệp nguồn một lần.
+
+Trong chương trình chung, `gio` là giỏ đang dùng, `quyen` lấy từ phiên đăng nhập. Màn hình đặt hàng cung cấp `nguoiNhan` và `phuongThuc`. Có thể nối hai phần như sau.
+
+```cpp
+#include "GioHang.h"
+#include "NhanDonTuGioHang.h"
+
+// Trong hàm xử lý đặt hàng:
+string maDon;
+bool daDat = gio.datHang(quyen, [&](const DuLieuDatHangTuGio& duLieu){
+    maDon = banhang::taoDonTuNguoi3(quanLy, duLieu, nguoiNhan, phuongThuc, cauHinh);
+    return true;
+});
+```
+
+`datHang()` kiểm tra quyền và tồn kho, rồi gửi `maGioHang`, `maKhachHang`, `chiTiet` và `tongTien`. Mỗi `DongDatHangTuGio` có `maSanPham`, `tenSanPham`, `soLuong` và `donGia`. Phần 4 lưu mã giỏ vào đơn và sao chép các dòng sản phẩm. Giá và tổng tiền từ giỏ phải là số nguyên đồng trong phạm vi `int64_t`. Phần 4 đối chiếu tổng tiền với tổng các dòng trước khi tạo đơn.
+
+Hàm nhận trả mã đơn sau khi lưu thành công. Dữ liệu sai gây ngoại lệ để màn hình đặt hàng hiển thị lý do và giỏ giữ lại sản phẩm. Giỏ mua ngay cũng dùng hàm nhận này qua `xacNhanMuaNgay()`. Mục **1** trong menu sử dụng `GioHangCaNhan` thật với phiên đăng nhập, danh mục sản phẩm và người nhận mẫu.
+
 - **Kho**. Truyền kết quả giữ hàng từ luồng kho vào `xacNhanDon()`. Nếu `canHoanKho()` trả về `true` sau khi hủy, luồng kho cần hoàn hàng và gọi `ghiNhanHoanKho()` sau khi thành công. Việc gọi lại xác nhận chỉ trả kết quả đã ghi nhận.
 - **Người 5 – Vận hành**. `capNhatTuNguoi5()` gọi `getMaDon()`, `getTrangThaiMoi()`, `getKetQuaThuCOD()`. Nếu bản tin có phiếu thu, bộ chuyển tiếp kiểm tra mã đơn và ghi nhận tiền trước khi cập nhật trạng thái giao. Khi ghép nguồn thật, đổi phần ánh xạ trong bộ chuyển tiếp. Mô-đun này kiểm tra thứ tự trạng thái và lưu kết quả nhận được.
 - **Thanh toán**. `KieuChung.h` định nghĩa `KQThu` và `KQHoan` dùng chung. Kênh mẫu là `COD`, `CHUYEN_KHOAN:<maNganHang>` hoặc `VI_DIEN_TU:<nhaCungCap>`. Luồng tin cậy cần xác thực bản tin trước khi chuyển vào mô-đun. Các mã tài khoản, ví và giao dịch trong bản chạy thử là dữ liệu mẫu. Hàm `GuiYeuCauHoan` có thể mô phỏng việc tiếp nhận yêu cầu thất bại bằng cách trả `false`. Mặc định, kênh mô phỏng tiếp nhận yêu cầu và chờ bản tin hoàn tiền riêng.
@@ -97,8 +118,8 @@ classDiagram
 Trong VS Code, nhấn **Ctrl+Shift+P**, chọn **Tasks: Run Task** rồi chọn **Chạy kiểm thử đơn hàng**. Tác vụ này biên dịch bộ kiểm thử với `-Iinclude`, liên kết các tệp nghiệp vụ và chạy từ thư mục gốc để đọc được dữ liệu mẫu.
 
 ```sh
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/ChiTietDonHang.cpp src/DonHang.cpp src/QuanLyDonHang.cpp src/QuyDinhHuyDon.cpp src/YeuCauHuyDon.cpp src/ThanhToan.cpp src/ThanhToanCOD.cpp src/ThanhToanOnline.cpp src/ThanhToanChuyenKhoan.cpp src/ThanhToanViDienTu.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp tests/kiem_thu.cpp -o kiem_thu_don_hang.exe
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -Igio_hang src/ChiTietDonHang.cpp src/DonHang.cpp src/QuanLyDonHang.cpp src/QuyDinhHuyDon.cpp src/YeuCauHuyDon.cpp src/ThanhToan.cpp src/ThanhToanCOD.cpp src/ThanhToanOnline.cpp src/ThanhToanChuyenKhoan.cpp src/ThanhToanViDienTu.cpp src/KetNoiMoPhong.cpp src/DocDuLieuNhom.cpp src/NhanDonTuGioHang.cpp gio_hang/ChiTietGioHang.cpp gio_hang/ChiTietGioHangGioiHan.cpp gio_hang/ChiTietGioHangThuong.cpp gio_hang/GioHang.cpp gio_hang/GioHangCaNhan.cpp gio_hang/GioHangMuaNgay.cpp tests/kiem_thu.cpp -o kiem_thu_don_hang.exe
 ./kiem_thu_don_hang.exe
 ```
 
-Bộ kiểm thử chạy 14 nhóm. Ngoài luồng đặt đơn, xác nhận, thu tiền, hủy và hoàn, bộ kiểm thử đối chiếu trạng thái từ file mẫu, kiểm tra việc tiếp tục sau dòng sai, ngăn dùng cùng giao dịch cho hai đơn và xử lý 1.000 đơn với 7.000 bản tin.
+Bộ kiểm thử bao gồm cả hai loại giỏ thật và bước đối chiếu tiền trước khi tạo đơn. Ngoài luồng đặt đơn, xác nhận, thu tiền, hủy và hoàn, bộ kiểm thử đối chiếu trạng thái từ file mẫu, kiểm tra việc tiếp tục sau dòng sai, ngăn dùng cùng giao dịch cho hai đơn và xử lý 1.000 đơn với 7.000 bản tin.

@@ -20,8 +20,8 @@ bool soDienThoaiHopLe(const string& so){
 
 }
 
-DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhToan> tt)
-    : maDon(move(ma)), maKhach(move(kh)), nguoiNhan(move(nh)),
+DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhToan> tt, string maGioHang)
+    : maDon(move(ma)), maKhach(move(kh)), maGioHang(move(maGioHang)), nguoiNhan(move(nh)),
       dsChiTiet(move(ct)), thanhToan(move(tt)){
     if (!coNoiDung(maDon) || !coNoiDung(maKhach) || !coNoiDung(nguoiNhan.hoTen)
         || !coNoiDung(nguoiNhan.diaChi)
@@ -37,6 +37,7 @@ DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhTo
 }
 
 const string& DonHang::getMaDon() const { return maDon; }
+const string& DonHang::getMaGioHang() const { return maGioHang; }
 const string& DonHang::getMaKhach() const { return maKhach; }
 const NguoiNhan& DonHang::getNguoiNhan() const { return nguoiNhan; }
 TrangThaiDon DonHang::getTrangThai() const { return trangThai; }

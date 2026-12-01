@@ -76,13 +76,13 @@ string taoDonTuDong(QuanLyDonHang& quanLy, const vector<string>& cot,
     if (cot.size() < 11 || (cot.size() - 7) % 4 != 0){
         throw invalid_argument("NGUOI3 cần thông tin đặt hàng và ít nhất một nhóm 4 cột sản phẩm");
     }
-    vector<DongHangNguoi3> ds;
+    DSCT ds;
     for (size_t i = 7; i < cot.size(); i += 4){
         ds.emplace_back(cot[i], cot[i + 1], docSo<int>(cot[i + 2], "Số lượng"),
                         docSo<Tien>(cot[i + 3], "Đơn giá"));
     }
-    DuLieuDatHangNguoi3 nguon(cot[2], {cot[3], cot[4], cot[5]}, move(ds), docPhuongThuc(cot[6]));
-    return taoDonTuNguoi3(quanLy, nguon, cauHinh);
+    return taoDonTuChiTiet(quanLy, cot[1], cot[2], {cot[3], cot[4], cot[5]},
+                           move(ds), docPhuongThuc(cot[6]), cauHinh);
 }
 
 bool xuLyBanTin(QuanLyDonHang& quanLy, const vector<string>& cot, const string& maDon, Time luc){

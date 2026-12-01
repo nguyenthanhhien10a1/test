@@ -12,7 +12,7 @@ class DonHang {
     friend class QuanLyDonHang;
 
 private:
-    string maDon, maKhach;
+    string maDon, maKhach, maGioHang;
     NguoiNhan nguoiNhan;
     DSCT dsChiTiet;
     unique_ptr<ThanhToan> thanhToan;
@@ -25,8 +25,9 @@ private:
 
 public:
     DonHang(string ma, string kh, NguoiNhan nh, DSCT ct,
-            unique_ptr<ThanhToan> tt);
+            unique_ptr<ThanhToan> tt, string maGioHang = {});
     const string& getMaDon() const;
+    const string& getMaGioHang() const;
     const string& getMaKhach() const;
     const NguoiNhan& getNguoiNhan() const;
     TrangThaiDon getTrangThai() const;
