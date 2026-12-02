@@ -12,23 +12,6 @@ ThanhToan::ThanhToan(string ma, Tien tien) : maDon(move(ma)), soTien(tien){
     }
 }
 
-const string& ThanhToan::getmadon() const {
-    return this->maDon;
-}
-
-Tien ThanhToan::getsotien() const {
-    return this->soTien;
-}
-
-TrangThaiTien ThanhToan::gettrangthai() const {
-    return this->trangThai;
-}
-
-const string& ThanhToan::getmahoantien() const {
-    static const string maRong;
-    return maRong;
-}
-
 bool ThanhToan::chuyenTrangThaiTien(TrangThaiTien moi){
     using TT = TrangThaiTien;
     bool hopLe = (trangThai == TT::ChuaThu && (moi == TT::DaThu || moi == TT::DaHuy))

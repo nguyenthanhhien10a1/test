@@ -22,10 +22,18 @@ private:
 public:
     YeuCauHuyDon(string maYC, string don, string kh,
                 string lyDoHuy, Time luc);
-    const string& getmadon() const;
-    const string& getmakhach() const;
-    KetQuaHuy getketqua() const;
-    const string& getnguyennhantuchoi() const;
+    string getmadon() const{
+        return this->maDon;
+    }
+    string getmakhach() const{
+        return this->maKhach;
+    }
+    KetQuaHuy getketqua() const{
+        return this->ketQua;
+    }
+    string getnguyennhantuchoi() const{
+        return this->nguyenNhanTuChoi;
+    }
 };
 
 }

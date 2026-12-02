@@ -19,7 +19,7 @@ public:
                        optional<banhang::KQThu> kq = nullopt)
         : maDon(move(ma)), trangThaiMoi(tt), ketQuaThuCOD(move(kq)){}
 
-    const string& getmadon() const {
+    string getmadon() const {
         return this->maDon;
     }
     banhang::TrangThaiDon gettrangthaimoi() const {

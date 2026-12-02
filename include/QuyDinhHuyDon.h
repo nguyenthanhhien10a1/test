@@ -17,7 +17,9 @@ public:
     QuyDinhHuyDon(int toiDa, int soNgay, vector<string> lyDo);
     bool kiemTraNguong(int soLan) const;
     bool kiemTraLyDo(const string& lyDo) const;
-    int getsongayxet() const;
+    int getsongayxet() const{
+        return this->soNgayXet;
+    }
 };
 
 }

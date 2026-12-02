@@ -36,34 +36,6 @@ DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhTo
     }
 }
 
-const string& DonHang::getmadon() const {
-    return this->maDon;
-}
-
-const string& DonHang::getmagiohang() const {
-    return this->maGioHang;
-}
-
-const string& DonHang::getmakhach() const {
-    return this->maKhach;
-}
-
-const NguoiNhan& DonHang::getnguoinhan() const {
-    return this->nguoiNhan;
-}
-
-TrangThaiDon DonHang::gettrangthai() const {
-    return this->trangThai;
-}
-
-const DSCT& DonHang::getchitiet() const {
-    return this->dsChiTiet;
-}
-
-const ThanhToan& DonHang::getthanhtoan() const {
-    return *this->thanhToan;
-}
-
 Tien DonHang::tinhTongTien() const { return tinhTongChiTiet(dsChiTiet); }
 
 bool DonHang::coTheHuy() const {

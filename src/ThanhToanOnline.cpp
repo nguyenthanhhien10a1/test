@@ -7,14 +7,6 @@ namespace banhang {
 
 ThanhToanOnline::ThanhToanOnline(string ma, Tien tien) : ThanhToan(move(ma), tien){}
 
-const string& ThanhToanOnline::getmagiaodich() const {
-    return this->maGiaoDich;
-}
-
-const string& ThanhToanOnline::getmahoantien() const {
-    return this->maHoanTien;
-}
-
 bool ThanhToanOnline::coTheXacNhan() const {
     return gettrangthai() == TrangThaiTien::DaThu;
 }

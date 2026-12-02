@@ -26,8 +26,4 @@ bool QuyDinhHuyDon::kiemTraLyDo(const string& lyDo) const {
     return find(dsLyDo.begin(), dsLyDo.end(), lyDo) != dsLyDo.end();
 }
 
-int QuyDinhHuyDon::getsongayxet() const {
-    return this->soNgayXet;
-}
-
 }

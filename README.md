@@ -97,7 +97,7 @@ Dữ liệu lưu trong bộ nhớ và mất khi thoát. Chương trình xử lý
 
 ## Phong cách mã C++
 
-Dùng `using namespace std;` như trong các bài mẫu. Đặt tên lớp, hàm và biến bằng tiếng Việt không dấu, chẳng hạn `DonHang`, `inThongTinDon()` và `maDon`. Getter dùng tên chữ thường như `getmadon()`, viết phần thân nhiều dòng và trả về `this->maDon` theo bài mẫu. Các getter đọc dữ liệu có `const`. Các thao tác cập nhật trạng thái đi qua hàm nghiệp vụ kiểm tra điều kiện. Viết lời nhắc, thông báo và chú thích bằng tiếng Việt có dấu. Trong file `.h`, đặt dòng này trong namespace của mô-đun để giới hạn phạm vi khi ghép nhóm.
+Dùng `using namespace std;` như trong các bài mẫu. Đặt tên lớp, hàm và biến bằng tiếng Việt không dấu, chẳng hạn `DonHang`, `inThongTinDon()` và `maDon`. Getter viết ngay trong lớp như bài mẫu, dùng tên chữ thường và trả dữ liệu chuỗi bằng giá trị, chẳng hạn `string getmadon() const { return this->maDon; }`. Các getter đọc dữ liệu có `const`. Các thao tác cập nhật trạng thái đi qua hàm nghiệp vụ kiểm tra điều kiện. Viết lời nhắc, thông báo và chú thích bằng tiếng Việt có dấu. Trong file `.h`, đặt dòng này trong namespace của mô-đun để giới hạn phạm vi khi ghép nhóm.
 
 ## Mô hình lớp và bốn tính chất OOP
 

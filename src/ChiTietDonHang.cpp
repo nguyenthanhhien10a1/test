@@ -16,22 +16,6 @@ ChiTietDonHang::ChiTietDonHang(string ma, string ten, int sl, Tien gia)
     }
 }
 
-const string& ChiTietDonHang::getmasp() const {
-    return this->maSP;
-}
-
-const string& ChiTietDonHang::gettensp() const {
-    return this->tenSPLucDat;
-}
-
-int ChiTietDonHang::getsoluong() const {
-    return this->soLuong;
-}
-
-Tien ChiTietDonHang::getdongia() const {
-    return this->donGiaLucDat;
-}
-
 Tien ChiTietDonHang::tinhThanhTien() const {
     if (donGiaLucDat > numeric_limits<Tien>::max() / soLuong){
         throw overflow_error("Thành tiền vượt phạm vi int64_t");
