@@ -7,16 +7,21 @@ namespace banhang {
 
 ThanhToanOnline::ThanhToanOnline(string ma, Tien tien) : ThanhToan(move(ma), tien){}
 
-const string& ThanhToanOnline::getMaGiaoDich() const { return maGiaoDich; }
-const string& ThanhToanOnline::getMaHoanTien() const { return maHoanTien; }
+const string& ThanhToanOnline::getmagiaodich() const {
+    return this->maGiaoDich;
+}
+
+const string& ThanhToanOnline::getmahoantien() const {
+    return this->maHoanTien;
+}
 
 bool ThanhToanOnline::coTheXacNhan() const {
-    return getTrangThai() == TrangThaiTien::DaThu;
+    return gettrangthai() == TrangThaiTien::DaThu;
 }
 
 bool ThanhToanOnline::ghiNhanThuTien(const KQThu& kq){
-    if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getMaDon()
-        || kq.soTien != getSoTien()
+    if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getmadon()
+        || kq.soTien != getsotien()
         || kq.maGiaoDich.find_first_not_of(" \t\r\n") == string::npos
         || !xacMinhGiaoDich(kq)){
         return false;
@@ -24,7 +29,7 @@ bool ThanhToanOnline::ghiNhanThuTien(const KQThu& kq){
     if (!maGiaoDich.empty()){
         return kq.maGiaoDich == maGiaoDich;
     }
-    if (getTrangThai() != TrangThaiTien::ChuaThu && getTrangThai() != TrangThaiTien::DaHuy){
+    if (gettrangthai() != TrangThaiTien::ChuaThu && gettrangthai() != TrangThaiTien::DaHuy){
         return false;
     }
     maGiaoDich = kq.maGiaoDich;
@@ -32,12 +37,12 @@ bool ThanhToanOnline::ghiNhanThuTien(const KQThu& kq){
 }
 
 bool ThanhToanOnline::xuLyKhiHuy(){
-    switch (getTrangThai()){
+    switch (gettrangthai()){
     case TrangThaiTien::ChuaThu:
         return chuyenTrangThaiTien(TrangThaiTien::DaHuy);
     case TrangThaiTien::DaThu:
         if (maHoanTien.empty()){
-            maHoanTien = "HT-" + getMaDon();
+            maHoanTien = "HT-" + getmadon();
         }
         return yeuCauHoanTien(maHoanTien) && chuyenTrangThaiTien(TrangThaiTien::DangHoan);
     case TrangThaiTien::DaHuy:
@@ -49,12 +54,12 @@ bool ThanhToanOnline::xuLyKhiHuy(){
 }
 
 bool ThanhToanOnline::ghiNhanHoanTien(const KQHoan& kq){
-    if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getMaDon()
-        || kq.soTien != getSoTien() || maHoanTien.empty()
+    if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getmadon()
+        || kq.soTien != getsotien() || maHoanTien.empty()
         || kq.maGiaoDich != maGiaoDich || kq.maHoanTien != maHoanTien){
         return false;
     }
-    return getTrangThai() == TrangThaiTien::DaHoan
+    return gettrangthai() == TrangThaiTien::DaHoan
         || chuyenTrangThaiTien(TrangThaiTien::DaHoan);
 }
 

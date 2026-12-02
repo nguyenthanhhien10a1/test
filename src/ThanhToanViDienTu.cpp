@@ -20,7 +20,7 @@ bool ThanhToanViDienTu::xacMinhGiaoDich(const KQThu& kq) const {
 }
 
 bool ThanhToanViDienTu::yeuCauHoanTien(const string& maHoan){
-    return !guiHoan || guiHoan(maHoan, getMaGiaoDich(), getSoTien());
+    return !guiHoan || guiHoan(maHoan, getmagiaodich(), getsotien());
 }
 
 }

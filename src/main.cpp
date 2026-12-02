@@ -58,20 +58,20 @@ const char* tenTrangThai(TrangThaiTien tt){
 }
 
 void inThongTinDon(const DonHang& don){
-    const auto& nhan = don.getNguoiNhan();
-    cout << don.getMaDon() << " | Khách " << don.getMaKhach() << " | "
-         << tenTrangThai(don.getTrangThai()) << '\n'
+    const auto& nhan = don.getnguoinhan();
+    cout << don.getmadon() << " | Khách " << don.getmakhach() << " | "
+         << tenTrangThai(don.gettrangthai()) << '\n'
          << "Người nhận: " << nhan.hoTen << " | " << nhan.soDienThoai
          << " | " << nhan.diaChi << '\n';
-    cout << "Mã giỏ hàng: " << don.getMaGioHang() << '\n';
-    for (const auto& ct : don.getChiTiet()){
-        cout << "  " << ct.getMaSP() << " - " << ct.getTenSP() << " x " << ct.getSoLuong()
-             << " @ " << ct.getDonGia() << " VND\n";
+    cout << "Mã giỏ hàng: " << don.getmagiohang() << '\n';
+    for (const auto& ct : don.getchitiet()){
+        cout << "  " << ct.getmasp() << " - " << ct.gettensp() << " x " << ct.getsoluong()
+             << " @ " << ct.getdongia() << " VND\n";
     }
-    const auto& tt = don.getThanhToan();
-    cout << "Tổng: " << don.tinhTongTien() << " VND | Tiền: " << tenTrangThai(tt.getTrangThai()) << '\n';
-    if (!tt.getMaHoanTien().empty()){
-        cout << "Mã hoàn: " << tt.getMaHoanTien() << '\n';
+    const auto& tt = don.getthanhtoan();
+    cout << "Tổng: " << don.tinhTongTien() << " VND | Tiền: " << tenTrangThai(tt.gettrangthai()) << '\n';
+    if (!tt.getmahoantien().empty()){
+        cout << "Mã hoàn: " << tt.getmahoantien() << '\n';
     }
     if (don.canHoanKho()){
         cout << "Chờ kho xác nhận hoàn hàng.\n";
@@ -107,7 +107,7 @@ KQThu taoBanTinThu(const DonHang& don, PhuongThucThanhToan phuongThuc){
         kenh = "VI_DIEN_TU:" + CUA_HANG_MAU.nhaCungCap;
         taiKhoan = CUA_HANG_MAU.maViNhan;
     }
-    return {don.getMaDon(), "GD-" + don.getMaDon(), kenh, taiKhoan, don.tinhTongTien(), true, true};
+    return {don.getmadon(), "GD-" + don.getmadon(), kenh, taiKhoan, don.tinhTongTien(), true, true};
 }
 
 bool xuLyVanHanh(QuanLyDonHang& quanLy, const DonHang& don, PhuongThucThanhToan phuongThuc){
@@ -132,7 +132,7 @@ bool xuLyVanHanh(QuanLyDonHang& quanLy, const DonHang& don, PhuongThucThanhToan 
     if (moi == TrangThaiDon::DaGiao && phuongThuc == PhuongThucThanhToan::COD){
         phieuThu = taoBanTinThu(don, phuongThuc);
     }
-    inKetQua(capNhatTuNguoi5(quanLy, {don.getMaDon(), moi, phieuThu}));
+    inKetQua(capNhatTuNguoi5(quanLy, {don.getmadon(), moi, phieuThu}));
     return true;
 }
 
@@ -150,10 +150,10 @@ bool guiHuy(QuanLyDonHang& quanLy, const string& maDon, uint64_t& thuTuYeuCau){
     const string& lyDo = LY_DO_MAU[chon == "1" ? 0 : 1];
     quanLy.xuLyYeuCauHuy({maYeuCau, maDon, MA_KHACH_MAU, lyDo, luc}, luc);
     const auto* yc = quanLy.timYeuCauHuy(maYeuCau);
-    if (yc->getKetQua() == KetQuaHuy::ChapNhan){
+    if (yc->getketqua() == KetQuaHuy::ChapNhan){
         cout << maYeuCau << ": Đã chấp nhận hủy.\n";
     } else {
-        cout << maYeuCau << ": Từ chối. " << yc->getNguyenNhanTuChoi() << '\n';
+        cout << maYeuCau << ": Từ chối. " << yc->getnguyennhantuchoi() << '\n';
     }
     if (quanLy.canhBaoNguongHuy(MA_KHACH_MAU, luc)){
         cout << "Cảnh báo: đã đạt ngưỡng hủy trong kỳ.\n";
@@ -170,8 +170,8 @@ bool nhanKetQuaHoan(QuanLyDonHang& quanLy, const DonHang& don){
         cout << "Lựa chọn kết quả không hợp lệ.\n";
         return true;
     }
-    inKetQua(quanLy.ghiNhanHoanTien({don.getMaDon(), "GD-" + don.getMaDon(),
-        don.getThanhToan().getMaHoanTien(), don.tinhTongTien(), chon == "1", true}));
+    inKetQua(quanLy.ghiNhanHoanTien({don.getmadon(), "GD-" + don.getmadon(),
+        don.getthanhtoan().getmahoantien(), don.tinhTongTien(), chon == "1", true}));
     return true;
 }
 

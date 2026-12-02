@@ -8,19 +8,19 @@ namespace banhang {
 ThanhToanCOD::ThanhToanCOD(string ma, Tien tien) : ThanhToan(move(ma), tien){}
 
 bool ThanhToanCOD::coTheXacNhan() const {
-    return getTrangThai() == TrangThaiTien::ChuaThu;
+    return gettrangthai() == TrangThaiTien::ChuaThu;
 }
 
 bool ThanhToanCOD::ghiNhanThuTien(const KQThu& kq){
-    if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getMaDon()
-        || kq.soTien != getSoTien() || kq.kenh != "COD"
+    if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getmadon()
+        || kq.soTien != getsotien() || kq.kenh != "COD"
         || kq.maGiaoDich.find_first_not_of(" \t\r\n") == string::npos){
         return false;
     }
-    if (getTrangThai() == TrangThaiTien::DaThu){
+    if (gettrangthai() == TrangThaiTien::DaThu){
         return kq.maGiaoDich == maPhieuThu;
     }
-    if (getTrangThai() != TrangThaiTien::ChuaThu){
+    if (gettrangthai() != TrangThaiTien::ChuaThu){
         return false;
     }
     maPhieuThu = kq.maGiaoDich;
@@ -28,7 +28,7 @@ bool ThanhToanCOD::ghiNhanThuTien(const KQThu& kq){
 }
 
 bool ThanhToanCOD::xuLyKhiHuy(){
-    return getTrangThai() == TrangThaiTien::DaHuy
+    return gettrangthai() == TrangThaiTien::DaHuy
         || chuyenTrangThaiTien(TrangThaiTien::DaHuy);
 }
 

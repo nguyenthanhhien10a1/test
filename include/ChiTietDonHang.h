@@ -15,10 +15,10 @@ private:
 
 public:
     ChiTietDonHang(string ma, string ten, int sl, Tien gia);
-    const string& getMaSP() const;
-    const string& getTenSP() const;
-    int getSoLuong() const;
-    Tien getDonGia() const;
+    const string& getmasp() const;
+    const string& gettensp() const;
+    int getsoluong() const;
+    Tien getdongia() const;
     Tien tinhThanhTien() const;
 };
 

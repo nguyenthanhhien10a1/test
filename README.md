@@ -89,7 +89,7 @@ bool daDat = gio.datHang(quyen, [&](const DuLieuDatHangTuGio& duLieu){
 Hàm nhận trả mã đơn sau khi lưu thành công. Dữ liệu sai gây ngoại lệ để màn hình đặt hàng hiển thị lý do và giỏ giữ lại sản phẩm. Giỏ mua ngay cũng dùng hàm nhận này qua `xacNhanMuaNgay()`. Mục **1** trong menu sử dụng `GioHangCaNhan` thật của phiên hiện tại. Người dùng chọn sản phẩm và nhập thông tin người nhận khi đặt hàng. Phiên khách và danh mục hai sản phẩm là dữ liệu chạy thử cho đến khi ghép phần đăng nhập và danh mục của nhóm.
 
 - **Kho**. Truyền kết quả giữ hàng từ luồng kho vào `xacNhanDon()`. Nếu `canHoanKho()` trả về `true` sau khi hủy, luồng kho cần hoàn hàng và gọi `ghiNhanHoanKho()` sau khi thành công. Việc gọi lại xác nhận chỉ trả kết quả đã ghi nhận.
-- **Người 5 – Vận hành**. `capNhatTuNguoi5()` gọi `getMaDon()`, `getTrangThaiMoi()`, `getKetQuaThuCOD()`. Nếu bản tin có phiếu thu, bộ chuyển tiếp kiểm tra mã đơn và ghi nhận tiền trước khi cập nhật trạng thái giao. Khi ghép nguồn thật, đổi phần ánh xạ trong bộ chuyển tiếp. Mô-đun này kiểm tra thứ tự trạng thái và lưu kết quả nhận được.
+- **Người 5 – Vận hành**. `capNhatTuNguoi5()` gọi `getmadon()`, `gettrangthaimoi()`, `getketquathucod()`. Nếu bản tin có phiếu thu, bộ chuyển tiếp kiểm tra mã đơn và ghi nhận tiền trước khi cập nhật trạng thái giao. Khi ghép nguồn thật, đổi phần ánh xạ trong bộ chuyển tiếp. Mô-đun này kiểm tra thứ tự trạng thái và lưu kết quả nhận được.
 - **Thanh toán**. `KieuChung.h` định nghĩa `KQThu` và `KQHoan` dùng chung. Kênh mẫu là `COD`, `CHUYEN_KHOAN:<maNganHang>` hoặc `VI_DIEN_TU:<nhaCungCap>`. Luồng tin cậy cần xác thực bản tin trước khi chuyển vào mô-đun. Các mã tài khoản, ví và giao dịch trong bản chạy thử là dữ liệu mẫu. Hàm `GuiYeuCauHoan` có thể mô phỏng việc tiếp nhận yêu cầu thất bại bằng cách trả `false`. Mặc định, kênh mô phỏng tiếp nhận yêu cầu và chờ bản tin hoàn tiền riêng.
 - **Gửi lại**. Nếu gửi yêu cầu hoàn thất bại, đơn vẫn đã hủy và tiền vẫn ở *Đã thu*. Gọi `thuLaiYeuCauHoan(maDon)` để gửi lại với cùng mã hoàn. Kết quả hoàn lỗi giữ tiền ở *Đang hoàn* để đối soát. Với yêu cầu hủy gửi lặp, giữ nguyên mã yêu cầu, mã đơn, mã khách, lý do và thời điểm gửi. Cùng mã với nội dung khác trả `TuChoi`; lịch sử của yêu cầu gốc vẫn tra cứu được bằng `timYeuCauHuy()`.
 
@@ -97,7 +97,7 @@ Dữ liệu lưu trong bộ nhớ và mất khi thoát. Chương trình xử lý
 
 ## Phong cách mã C++
 
-Dùng `using namespace std;` như trong các bài mẫu. Đặt tên lớp, hàm và biến bằng tiếng Việt không dấu, chẳng hạn `DonHang`, `inThongTinDon()` và `maDon`. Viết lời nhắc, thông báo và chú thích bằng tiếng Việt có dấu. Trong file `.h`, đặt dòng này trong namespace của mô-đun để giới hạn phạm vi khi ghép nhóm.
+Dùng `using namespace std;` như trong các bài mẫu. Đặt tên lớp, hàm và biến bằng tiếng Việt không dấu, chẳng hạn `DonHang`, `inThongTinDon()` và `maDon`. Getter dùng tên chữ thường như `getmadon()`, viết phần thân nhiều dòng và trả về `this->maDon` theo bài mẫu. Các getter đọc dữ liệu có `const`. Các thao tác cập nhật trạng thái đi qua hàm nghiệp vụ kiểm tra điều kiện. Viết lời nhắc, thông báo và chú thích bằng tiếng Việt có dấu. Trong file `.h`, đặt dòng này trong namespace của mô-đun để giới hạn phạm vi khi ghép nhóm.
 
 ## Mô hình lớp và bốn tính chất OOP
 

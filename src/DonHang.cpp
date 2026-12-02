@@ -30,19 +30,40 @@ DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhTo
         throw invalid_argument("Thiếu thông tin đơn hàng hoặc người nhận");
     }
     Tien tong = tinhTongTien();
-    if (!thanhToan || thanhToan->getMaDon() != maDon || thanhToan->getSoTien() != tong
-        || thanhToan->getTrangThai() != TrangThaiTien::ChuaThu){
+    if (!thanhToan || thanhToan->getmadon() != maDon || thanhToan->getsotien() != tong
+        || thanhToan->gettrangthai() != TrangThaiTien::ChuaThu){
         throw invalid_argument("Thanh toán ban đầu không khớp đơn hàng");
     }
 }
 
-const string& DonHang::getMaDon() const { return maDon; }
-const string& DonHang::getMaGioHang() const { return maGioHang; }
-const string& DonHang::getMaKhach() const { return maKhach; }
-const NguoiNhan& DonHang::getNguoiNhan() const { return nguoiNhan; }
-TrangThaiDon DonHang::getTrangThai() const { return trangThai; }
-const DSCT& DonHang::getChiTiet() const { return dsChiTiet; }
-const ThanhToan& DonHang::getThanhToan() const { return *thanhToan; }
+const string& DonHang::getmadon() const {
+    return this->maDon;
+}
+
+const string& DonHang::getmagiohang() const {
+    return this->maGioHang;
+}
+
+const string& DonHang::getmakhach() const {
+    return this->maKhach;
+}
+
+const NguoiNhan& DonHang::getnguoinhan() const {
+    return this->nguoiNhan;
+}
+
+TrangThaiDon DonHang::gettrangthai() const {
+    return this->trangThai;
+}
+
+const DSCT& DonHang::getchitiet() const {
+    return this->dsChiTiet;
+}
+
+const ThanhToan& DonHang::getthanhtoan() const {
+    return *this->thanhToan;
+}
+
 Tien DonHang::tinhTongTien() const { return tinhTongChiTiet(dsChiTiet); }
 
 bool DonHang::coTheHuy() const {
@@ -89,7 +110,7 @@ bool DonHang::chuyenTrangThai(TrangThaiDon moi){
         || (trangThai == TT::DongGoiXong && moi == TT::ChoShipper)
         || (trangThai == TT::ChoShipper && moi == TT::DangGiao)
         || (trangThai == TT::DangGiao && moi == TT::DaGiao
-            && thanhToan->getTrangThai() == TrangThaiTien::DaThu);
+            && thanhToan->gettrangthai() == TrangThaiTien::DaThu);
     if (hopLe){
         trangThai = moi;
     }

@@ -21,10 +21,10 @@ protected:
 
 public:
     virtual ~ThanhToan() = default;
-    const string& getMaDon() const;
-    Tien getSoTien() const;
-    TrangThaiTien getTrangThai() const;
-    virtual const string& getMaHoanTien() const;
+    const string& getmadon() const;
+    Tien getsotien() const;
+    TrangThaiTien gettrangthai() const;
+    virtual const string& getmahoantien() const;
     virtual bool coTheXacNhan() const = 0;
     virtual bool ghiNhanThuTien(const KQThu& kq) = 0;
     virtual bool xuLyKhiHuy() = 0;

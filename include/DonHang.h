@@ -26,13 +26,13 @@ private:
 public:
     DonHang(string ma, string kh, NguoiNhan nh, DSCT ct,
             unique_ptr<ThanhToan> tt, string maGioHang = {});
-    const string& getMaDon() const;
-    const string& getMaGioHang() const;
-    const string& getMaKhach() const;
-    const NguoiNhan& getNguoiNhan() const;
-    TrangThaiDon getTrangThai() const;
-    const DSCT& getChiTiet() const;
-    const ThanhToan& getThanhToan() const;
+    const string& getmadon() const;
+    const string& getmagiohang() const;
+    const string& getmakhach() const;
+    const NguoiNhan& getnguoinhan() const;
+    TrangThaiDon gettrangthai() const;
+    const DSCT& getchitiet() const;
+    const ThanhToan& getthanhtoan() const;
     Tien tinhTongTien() const;
     bool coTheHuy() const;
     bool canHoanKho() const;

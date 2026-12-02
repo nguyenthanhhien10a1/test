@@ -19,9 +19,15 @@ public:
                        optional<banhang::KQThu> kq = nullopt)
         : maDon(move(ma)), trangThaiMoi(tt), ketQuaThuCOD(move(kq)){}
 
-    const string& getMaDon() const { return maDon; }
-    banhang::TrangThaiDon getTrangThaiMoi() const { return trangThaiMoi; }
-    const optional<banhang::KQThu>& getKetQuaThuCOD() const { return ketQuaThuCOD; }
+    const string& getmadon() const {
+        return this->maDon;
+    }
+    banhang::TrangThaiDon gettrangthaimoi() const {
+        return this->trangThaiMoi;
+    }
+    const optional<banhang::KQThu>& getketquathucod() const {
+        return this->ketQuaThuCOD;
+    }
 };
 
 bool capNhatTuNguoi5(banhang::QuanLyDonHang& quanLy, const DuLieuVanHanhNguoi5& nguon);

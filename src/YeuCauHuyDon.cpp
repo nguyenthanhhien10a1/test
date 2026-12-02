@@ -21,9 +21,20 @@ void YeuCauHuyDon::ghiNhanKetQua(KetQuaHuy kq, string lyDoTuChoi, Time luc){
     thoiDiemXuLy = luc;
 }
 
-const string& YeuCauHuyDon::getMaDon() const { return maDon; }
-const string& YeuCauHuyDon::getMaKhach() const { return maKhach; }
-KetQuaHuy YeuCauHuyDon::getKetQua() const { return ketQua; }
-const string& YeuCauHuyDon::getNguyenNhanTuChoi() const { return nguyenNhanTuChoi; }
+const string& YeuCauHuyDon::getmadon() const {
+    return this->maDon;
+}
+
+const string& YeuCauHuyDon::getmakhach() const {
+    return this->maKhach;
+}
+
+KetQuaHuy YeuCauHuyDon::getketqua() const {
+    return this->ketQua;
+}
+
+const string& YeuCauHuyDon::getnguyennhantuchoi() const {
+    return this->nguyenNhanTuChoi;
+}
 
 }

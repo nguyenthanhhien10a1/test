@@ -66,7 +66,7 @@ KQThu thuMau(const string& ma, PT pt = PT::COD){
 }
 
 KQHoan hoanMau(const DonHang& don){
-    return {don.getMaDon(), "GD-" + don.getMaDon(), don.getThanhToan().getMaHoanTien(),
+    return {don.getmadon(), "GD-" + don.getmadon(), don.getthanhtoan().getmahoantien(),
             TONG, true, true};
 }
 
@@ -74,7 +74,7 @@ void duaDenDangGiao(QuanLyDonHang& ql, const string& ma){
     KIEM_TRA(ql.xacNhanDon(ma, true));
     for (auto tt : {TD::DongGoiXong, TD::ChoShipper, TD::DangGiao}){
         KIEM_TRA(capNhatTuNguoi5(ql, {ma, tt}));
-        KIEM_TRA(ql.timDon(ma)->getTrangThai() == tt);
+        KIEM_TRA(ql.timDon(ma)->gettrangthai() == tt);
     }
 }
 
@@ -86,12 +86,12 @@ void taoDonVaBanChup(){
     nguon = {"GH-MOI", "MOI", {{"SP1", "Tên mới", 1, 1}}, 1};
     const auto* don = ql.timDon(ma);
     KIEM_TRA(don && ma != maKhac);
-    KIEM_TRA(don->getMaKhach() == "KH" && don->getNguoiNhan().hoTen == NGUOI_NHAN.hoTen);
-    KIEM_TRA(don->getChiTiet().size() == 2 && don->tinhTongTien() == TONG);
-    const auto& ct = don->getChiTiet().front();
-    KIEM_TRA(ct.getTenSP() == "Vở" && ct.getMaSP() == "SP1" && ct.getSoLuong() == 2);
-    KIEM_TRA(ct.getDonGia() == 15000 && ct.tinhThanhTien() == 30000);
-    KIEM_TRA(don->getThanhToan().getMaDon() == ma && don->getThanhToan().getSoTien() == TONG);
+    KIEM_TRA(don->getmakhach() == "KH" && don->getnguoinhan().hoTen == NGUOI_NHAN.hoTen);
+    KIEM_TRA(don->getchitiet().size() == 2 && don->tinhTongTien() == TONG);
+    const auto& ct = don->getchitiet().front();
+    KIEM_TRA(ct.gettensp() == "Vở" && ct.getmasp() == "SP1" && ct.getsoluong() == 2);
+    KIEM_TRA(ct.getdongia() == 15000 && ct.tinhThanhTien() == 30000);
+    KIEM_TRA(don->getthanhtoan().getmadon() == ma && don->getthanhtoan().getsotien() == TONG);
 }
 
 void ketNoiHaiLoaiGioHang(){
@@ -129,10 +129,10 @@ void ketNoiHaiLoaiGioHang(){
     nguoiNhan = NGUOI_NHAN;
     KIEM_TRA(gio.datHang(quyen, nhanDon));
     const auto* don = ql.timDon(maDon);
-    KIEM_TRA(don && don->getMaGioHang() == "GH-CN" && don->getMaKhach() == gio.getMaKhachHang());
+    KIEM_TRA(don && don->getmagiohang() == "GH-CN" && don->getmakhach() == gio.getMaKhachHang());
     KIEM_TRA(gio.tinhTongTien(quyen) == 0 && don->tinhTongTien() == TONG);
-    KIEM_TRA(don->getChiTiet().size() == 2 && don->getChiTiet()[0].getSoLuong() == 2);
-    KIEM_TRA(don->getChiTiet()[1].getMaSP() == "SP2" && don->getChiTiet()[1].getTenSP() == "Bút");
+    KIEM_TRA(don->getchitiet().size() == 2 && don->getchitiet()[0].getsoluong() == 2);
+    KIEM_TRA(don->getchitiet()[1].getmasp() == "SP2" && don->getchitiet()[1].gettensp() == "Bút");
     KIEM_TRA(!ql.xacNhanDon(maDon, true) && ql.ghiNhanThuTien(thuMau(maDon, PT::ChuyenKhoan)));
     KIEM_TRA(ql.xacNhanDon(maDon, true));
 
@@ -140,7 +140,7 @@ void ketNoiHaiLoaiGioHang(){
     muaNgay.themSanPham(quyen, "SP2", 1);
     KIEM_TRA(muaNgay.xacNhanMuaNgay(quyen, nhanDon));
     const auto* donMuaNgay = ql.timDon(maDon);
-    KIEM_TRA(donMuaNgay && donMuaNgay != don && donMuaNgay->getMaGioHang() == "GH-MN");
+    KIEM_TRA(donMuaNgay && donMuaNgay != don && donMuaNgay->getmagiohang() == "GH-MN");
     KIEM_TRA(donMuaNgay->tinhTongTien() == 10000);
     phaiBaoLoi<logic_error>([&]{ muaNgay.xacNhanMuaNgay(quyen, nhanDon); });
 }
@@ -205,7 +205,7 @@ void dauVaoVaTranTien(){
     KIEM_TRA(ql.taoDon(move(don)));
     KIEM_TRA(!ql.taoDon(move(don)));
     KIEM_TRA(!ql.taoDon(tao("DH-1", "KH-KHAC", NGUOI_NHAN)));
-    KIEM_TRA(ql.timDon("DH-1")->getMaKhach() == "KH");
+    KIEM_TRA(ql.timDon("DH-1")->getmakhach() == "KH");
     KIEM_TRA(taoDonMau(ql) == "DH-2");
 }
 
@@ -215,9 +215,9 @@ void xacNhan(){
     auto online = taoDonMau(ql, PT::ChuyenKhoan);
     KIEM_TRA(!ql.xacNhanDon("SAI", true) && !ql.xacNhanDon(cod, false));
     KIEM_TRA(ql.xacNhanDon(cod, true));
-    KIEM_TRA(ql.timDon(cod)->getThanhToan().getTrangThai() == TT::ChuaThu);
+    KIEM_TRA(ql.timDon(cod)->getthanhtoan().gettrangthai() == TT::ChuaThu);
     KIEM_TRA(!ql.xacNhanDon(online, true));
-    KIEM_TRA(ql.timDon(online)->getTrangThai() == TD::ChoXacNhan);
+    KIEM_TRA(ql.timDon(online)->gettrangthai() == TD::ChoXacNhan);
     const auto dung = thuMau(online, PT::ChuyenKhoan);
     auto sai = dung;
     sai.daXacThuc = false;
@@ -256,9 +256,9 @@ void vanHanh(){
     for (auto tt : {TD::DongGoiXong, TD::ChoShipper, TD::DangGiao, TD::DaGiao}){
         KIEM_TRA(capNhatTuNguoi5(ql, {ma, tt}));
         KIEM_TRA(capNhatTuNguoi5(ql, {ma, tt}));
-        KIEM_TRA(ql.timDon(ma)->getTrangThai() == tt);
+        KIEM_TRA(ql.timDon(ma)->gettrangthai() == tt);
     }
-    KIEM_TRA(ql.timDon(donKhac)->getTrangThai() == TD::ChoXacNhan);
+    KIEM_TRA(ql.timDon(donKhac)->gettrangthai() == TD::ChoXacNhan);
     KIEM_TRA(!capNhatTuNguoi5(ql, {ma, TD::DangGiao}));
     KIEM_TRA(ql.xuLyYeuCauHuy({"Y", donKhac, "KH", LY_DO, MOC}, MOC) == Huy::ChapNhan);
     KIEM_TRA(!capNhatTuNguoi5(ql, {donKhac, TD::DangDongGoi}));
@@ -283,14 +283,14 @@ void thuCOD(){
     sai = phieu;
     sai.soTien--;
     KIEM_TRA(!capNhatTuNguoi5(ql, {ma, TD::DaGiao, sai}));
-    KIEM_TRA(ql.timDon(ma)->getThanhToan().getTrangThai() == TT::ChuaThu);
+    KIEM_TRA(ql.timDon(ma)->getthanhtoan().gettrangthai() == TT::ChuaThu);
     KIEM_TRA(capNhatTuNguoi5(ql, {ma, TD::DaGiao, phieu}));
-    KIEM_TRA(ql.timDon(ma)->getTrangThai() == TD::DaGiao);
+    KIEM_TRA(ql.timDon(ma)->gettrangthai() == TD::DaGiao);
     KIEM_TRA(ql.ghiNhanThuTien(phieu) && capNhatTuNguoi5(ql, {ma, TD::DaGiao, phieu}));
     sai = phieu;
     sai.maGiaoDich = "PHIEU-KHAC";
     KIEM_TRA(!ql.ghiNhanThuTien(sai));
-    KIEM_TRA(ql.timDon(maKhac)->getThanhToan().getTrangThai() == TT::ChuaThu);
+    KIEM_TRA(ql.timDon(maKhac)->getthanhtoan().gettrangthai() == TT::ChuaThu);
     KIEM_TRA(!ql.ghiNhanHoanTien(hoanMau(*ql.timDon(ma))));
 }
 
@@ -301,7 +301,7 @@ void tuDongHuy(){
     duaDenDangGiao(ql, dangGiao);
     auto tuChoi = [&](string maYC, string don, string kh, string lyDo, const string& lyDoLuu){
         KIEM_TRA(ql.xuLyYeuCauHuy({maYC, don, kh, lyDo, MOC}, MOC) == Huy::TuChoi);
-        KIEM_TRA(ql.timYeuCauHuy(maYC)->getNguyenNhanTuChoi() == lyDoLuu);
+        KIEM_TRA(ql.timYeuCauHuy(maYC)->getnguyennhantuchoi() == lyDoLuu);
     };
     tuChoi("Y1", "SAI", "KH", LY_DO, "Không tìm thấy đơn hàng");
     tuChoi("Y2", ma, "SAI", LY_DO, "Khách không sở hữu đơn hàng");
@@ -312,8 +312,8 @@ void tuDongHuy(){
     KIEM_TRA(capNhatTuNguoi5(ql, {ma, TD::DongGoiXong}));
     KIEM_TRA(capNhatTuNguoi5(ql, {ma, TD::ChoShipper}));
     KIEM_TRA(ql.xuLyYeuCauHuy({"Y5", ma, "KH", LY_DO, MOC}, MOC) == Huy::ChapNhan);
-    KIEM_TRA(ql.timDon(ma)->getTrangThai() == TD::DaHuy);
-    KIEM_TRA(ql.timDon(ma)->getThanhToan().getTrangThai() == TT::DaHuy);
+    KIEM_TRA(ql.timDon(ma)->gettrangthai() == TD::DaHuy);
+    KIEM_TRA(ql.timDon(ma)->getthanhtoan().gettrangthai() == TT::DaHuy);
     KIEM_TRA(ql.canhBaoNguongHuy("KH", MOC));
     tuChoi("Y6", taoDonMau(ql), "KH", LY_DO, "Đã đạt ngưỡng hủy trong kỳ");
 }
@@ -328,12 +328,12 @@ void cuaSoVaGuiLai(){
     KIEM_TRA(ql.xuLyYeuCauHuy(yc, xuLy) == Huy::ChapNhan);
     KIEM_TRA(ql.xuLyYeuCauHuy(yc, hetKy) == Huy::ChapNhan);
     KIEM_TRA(ql.xuLyYeuCauHuy({"Y", maKhac, "KH", LY_DO, MOC}, xuLy) == Huy::TuChoi);
-    KIEM_TRA(ql.timYeuCauHuy("Y")->getMaDon() == ma);
+    KIEM_TRA(ql.timYeuCauHuy("Y")->getmadon() == ma);
     KIEM_TRA(ql.demLanHuyTrongKy("KH", MOC) == 0);
     KIEM_TRA(ql.demLanHuyTrongKy("KH", hetKy) == 1);
     KIEM_TRA(ql.demLanHuyTrongKy("KH", hetKy + Time::duration(1)) == 0);
     KIEM_TRA(ql.demLanHuyTrongKy("SAI", xuLy) == 0);
-    KIEM_TRA(ql.timDon(maKhac)->getTrangThai() == TD::ChoXacNhan);
+    KIEM_TRA(ql.timDon(maKhac)->gettrangthai() == TD::ChoXacNhan);
     KIEM_TRA(ql.xuLyYeuCauHuy({"Y2", maKhac, "KH", LY_DO, hetKy}, hetKy) == Huy::TuChoi);
     KIEM_TRA(ql.xuLyYeuCauHuy({"Y2", maKhac, "KH", LY_DO, hetKy},
         hetKy + chrono::hours(1)) == Huy::TuChoi);
@@ -353,23 +353,23 @@ void hoanOnline(){
     };
     auto chuaThu = taoDonTuNguoi3(ql, nguonMau(), NGUOI_NHAN, PT::ChuyenKhoan, cauHinh);
     auto daThu = taoDonTuNguoi3(ql, nguonMau(), NGUOI_NHAN, PT::ChuyenKhoan, cauHinh);
-    const auto& tt = ql.timDon(daThu)->getThanhToan();
+    const auto& tt = ql.timDon(daThu)->getthanhtoan();
     auto thu = thuMau(daThu, PT::ChuyenKhoan);
     KIEM_TRA(ql.ghiNhanThuTien(thu));
     KIEM_TRA(!ql.ghiNhanHoanTien(hoanMau(*ql.timDon(daThu))));
     KIEM_TRA(ql.xuLyYeuCauHuy({"Y1", chuaThu, "KH", LY_DO, MOC}, MOC) == Huy::ChapNhan);
-    KIEM_TRA(ql.timDon(chuaThu)->getThanhToan().getTrangThai() == TT::DaHuy && maDaGui.empty());
+    KIEM_TRA(ql.timDon(chuaThu)->getthanhtoan().gettrangthai() == TT::DaHuy && maDaGui.empty());
     KIEM_TRA(!ql.thuLaiYeuCauHoan(chuaThu));
     YeuCauHuyDon yc("Y2", daThu, "KH", LY_DO, MOC);
     KIEM_TRA(ql.xuLyYeuCauHuy(yc, MOC) == Huy::ChapNhan);
-    KIEM_TRA(ql.timDon(daThu)->getTrangThai() == TD::DaHuy);
-    KIEM_TRA(tt.getTrangThai() == TT::DaThu && maDaGui.size() == 1);
+    KIEM_TRA(ql.timDon(daThu)->gettrangthai() == TD::DaHuy);
+    KIEM_TRA(tt.gettrangthai() == TT::DaThu && maDaGui.size() == 1);
     auto hoan = hoanMau(*ql.timDon(daThu));
     KIEM_TRA(!ql.ghiNhanHoanTien(hoan)); // Chưa tiếp nhận yêu cầu gửi hoàn.
     KIEM_TRA(ql.xuLyYeuCauHuy(yc, MOC) == Huy::ChapNhan);
     KIEM_TRA(ql.ghiNhanThuTien(thu) && maDaGui.size() == 1);
     KIEM_TRA(ql.thuLaiYeuCauHoan(daThu));
-    KIEM_TRA(tt.getTrangThai() == TT::DangHoan && maDaGui.size() == 2 && maDaGui[0] == maDaGui[1]);
+    KIEM_TRA(tt.gettrangthai() == TT::DangHoan && maDaGui.size() == 2 && maDaGui[0] == maDaGui[1]);
     auto sai = hoan;
     sai.thanhCong = false;
     KIEM_TRA(!ql.ghiNhanHoanTien(sai));
@@ -388,10 +388,10 @@ void hoanOnline(){
     sai = hoan;
     sai.soTien++;
     KIEM_TRA(!ql.ghiNhanHoanTien(sai));
-    KIEM_TRA(tt.getTrangThai() == TT::DangHoan);
+    KIEM_TRA(tt.gettrangthai() == TT::DangHoan);
     KIEM_TRA(ql.ghiNhanHoanTien(hoan) && ql.ghiNhanHoanTien(hoan));
     KIEM_TRA(ql.ghiNhanThuTien(thu) && ql.thuLaiYeuCauHoan(daThu));
-    KIEM_TRA(tt.getTrangThai() == TT::DaHoan && maDaGui.size() == 2);
+    KIEM_TRA(tt.gettrangthai() == TT::DaHoan && maDaGui.size() == 2);
 }
 
 void thuMuon(){
@@ -413,10 +413,10 @@ void thuMuon(){
     sai = dung;
     sai.maGiaoDich = "GD-KHAC";
     KIEM_TRA(!ql.ghiNhanThuTien(sai));
-    KIEM_TRA(don->getTrangThai() == TD::DaHuy && !ql.xacNhanDon(ma, true));
-    KIEM_TRA(don->getThanhToan().getTrangThai() == TT::DangHoan);
+    KIEM_TRA(don->gettrangthai() == TD::DaHuy && !ql.xacNhanDon(ma, true));
+    KIEM_TRA(don->getthanhtoan().gettrangthai() == TT::DangHoan);
     KIEM_TRA(ql.ghiNhanHoanTien(hoanMau(*don)));
-    KIEM_TRA(don->getThanhToan().getTrangThai() == TT::DaHoan && lanGui == 1);
+    KIEM_TRA(don->getthanhtoan().gettrangthai() == TT::DaHoan && lanGui == 1);
 }
 
 void hoanKho(){
@@ -448,8 +448,8 @@ void giaoDichChiThuChoMotDon(){
     phieu.maDon = cod2;
     phieu.taiKhoanNhan = "KHAC"; // COD không phân biệt tài khoản nhận.
     KIEM_TRA(!capNhatTuNguoi5(ql, {cod2, TD::DaGiao, phieu}));
-    KIEM_TRA(ql.timDon(cod2)->getTrangThai() == TD::DangGiao);
-    KIEM_TRA(ql.timDon(cod2)->getThanhToan().getTrangThai() == TT::ChuaThu);
+    KIEM_TRA(ql.timDon(cod2)->gettrangthai() == TD::DangGiao);
+    KIEM_TRA(ql.timDon(cod2)->getthanhtoan().gettrangthai() == TT::ChuaThu);
     KIEM_TRA(capNhatTuNguoi5(ql, {cod2, TD::DaGiao, thuMau(cod2)}));
 
     auto online1 = taoDonMau(ql, PT::ChuyenKhoan);
@@ -463,7 +463,7 @@ void giaoDichChiThuChoMotDon(){
     sai.daXacThuc = true;
     KIEM_TRA(!ql.ghiNhanThuTien(sai));
     KIEM_TRA(ql.ghiNhanThuTien(thu));
-    KIEM_TRA(ql.timDon(online2)->getThanhToan().getTrangThai() == TT::ChuaThu);
+    KIEM_TRA(ql.timDon(online2)->getthanhtoan().gettrangthai() == TT::ChuaThu);
 }
 
 void docFileMau(){
@@ -504,12 +504,12 @@ void docFileMau(){
 
     const auto kq = docDuLieuNhom(tep, ql, MOC, loi);
     KIEM_TRA(kq.soDongHopLe == 15 && kq.soDongLoi == 0 && !kq.loiDoc && loi.str().empty());
-    KIEM_TRA(cod->getChiTiet().size() == 2 && cod->tinhTongTien() == TONG);
-    KIEM_TRA(cod->getNguoiNhan().soDienThoai == NGUOI_NHAN.soDienThoai);
-    KIEM_TRA(cod->getTrangThai() == TD::DaGiao && cod->getThanhToan().getTrangThai() == TT::DaThu);
-    KIEM_TRA(ck->getTrangThai() == TD::DaHuy && ck->getThanhToan().getTrangThai() == TT::DaHoan);
+    KIEM_TRA(cod->getchitiet().size() == 2 && cod->tinhTongTien() == TONG);
+    KIEM_TRA(cod->getnguoinhan().soDienThoai == NGUOI_NHAN.soDienThoai);
+    KIEM_TRA(cod->gettrangthai() == TD::DaGiao && cod->getthanhtoan().gettrangthai() == TT::DaThu);
+    KIEM_TRA(ck->gettrangthai() == TD::DaHuy && ck->getthanhtoan().gettrangthai() == TT::DaHoan);
     KIEM_TRA(!ck->canHoanKho() && ql.demLanHuyTrongKy("KH-01", MOC) == 2);
-    KIEM_TRA(vi->getTrangThai() == TD::DaHuy && vi->getThanhToan().getTrangThai() == TT::DangHoan);
+    KIEM_TRA(vi->gettrangthai() == TD::DaHuy && vi->getthanhtoan().gettrangthai() == TT::DangHoan);
 }
 
 void duLieuNgoaiSaiVaPhucHoi(){
@@ -540,8 +540,8 @@ void duLieuNgoaiSaiVaPhucHoi(){
     KIEM_TRA(loi.str().find("Dòng 12: ") != string::npos);
     KIEM_TRA(!ql.timDon("DH-2"));
     const auto* don = ql.timDon(ma);
-    KIEM_TRA(don->getTrangThai() == TD::DaGiao && don->getThanhToan().getTrangThai() == TT::DaThu);
-    KIEM_TRA(don->getNguoiNhan().hoTen == NGUOI_NHAN.hoTen && don->tinhTongTien() == TONG);
+    KIEM_TRA(don->gettrangthai() == TD::DaGiao && don->getthanhtoan().gettrangthai() == TT::DaThu);
+    KIEM_TRA(don->getnguoinhan().hoTen == NGUOI_NHAN.hoTen && don->tinhTongTien() == TONG);
 
     istringstream hong;
     hong.setstate(ios::badbit);
@@ -570,7 +570,7 @@ void duLieuNhieuDon(){
     KIEM_TRA(kq.soDongHopLe == 6 * SO_DON && kq.soDongLoi == 0 && !kq.loiDoc);
     for (const auto& ma : dsMa){
         const auto* don = ql.timDon(ma);
-        KIEM_TRA(don->getTrangThai() == TD::DaGiao && don->getThanhToan().getTrangThai() == TT::DaThu);
+        KIEM_TRA(don->gettrangthai() == TD::DaGiao && don->getthanhtoan().gettrangthai() == TT::DaThu);
     }
 }
 

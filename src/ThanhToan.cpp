@@ -12,11 +12,19 @@ ThanhToan::ThanhToan(string ma, Tien tien) : maDon(move(ma)), soTien(tien){
     }
 }
 
-const string& ThanhToan::getMaDon() const { return maDon; }
-Tien ThanhToan::getSoTien() const { return soTien; }
-TrangThaiTien ThanhToan::getTrangThai() const { return trangThai; }
+const string& ThanhToan::getmadon() const {
+    return this->maDon;
+}
 
-const string& ThanhToan::getMaHoanTien() const {
+Tien ThanhToan::getsotien() const {
+    return this->soTien;
+}
+
+TrangThaiTien ThanhToan::gettrangthai() const {
+    return this->trangThai;
+}
+
+const string& ThanhToan::getmahoantien() const {
     static const string maRong;
     return maRong;
 }

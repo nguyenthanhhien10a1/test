@@ -16,10 +16,21 @@ ChiTietDonHang::ChiTietDonHang(string ma, string ten, int sl, Tien gia)
     }
 }
 
-const string& ChiTietDonHang::getMaSP() const { return maSP; }
-const string& ChiTietDonHang::getTenSP() const { return tenSPLucDat; }
-int ChiTietDonHang::getSoLuong() const { return soLuong; }
-Tien ChiTietDonHang::getDonGia() const { return donGiaLucDat; }
+const string& ChiTietDonHang::getmasp() const {
+    return this->maSP;
+}
+
+const string& ChiTietDonHang::gettensp() const {
+    return this->tenSPLucDat;
+}
+
+int ChiTietDonHang::getsoluong() const {
+    return this->soLuong;
+}
+
+Tien ChiTietDonHang::getdongia() const {
+    return this->donGiaLucDat;
+}
 
 Tien ChiTietDonHang::tinhThanhTien() const {
     if (donGiaLucDat > numeric_limits<Tien>::max() / soLuong){
