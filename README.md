@@ -17,7 +17,8 @@ Mở cả thư mục chứa `.vscode`, `include`, `src` và `tests` bằng **Fil
 
 ## Chạy thử với menu
 
-- **COD**. Chọn mục **1** để tạo đơn COD từ giỏ hàng mẫu. Chọn **3** để ghi nhận kho đã giữ hàng và xác nhận đơn. Dùng mục **5** để gửi lần lượt *Đóng gói xong → Chờ người giao hàng → Đang giao → Đã giao*. Lần cập nhật cuối kèm phiếu thu mẫu. Xem trạng thái đơn và tiền ở mục **2**.
+- **Đặt hàng**. Chọn **11** để thêm sản phẩm vào giỏ cá nhân. Nhập mã sản phẩm và số lượng. Có thể lặp lại để thêm dòng hàng. Chọn **1**, chọn phương thức thanh toán rồi nhập họ tên, số điện thoại và địa chỉ người nhận. Sau khi đặt thành công, giỏ trống và chương trình hiển thị mã đơn.
+- **COD**. Chọn COD ở bước đặt hàng. Chọn **3** để ghi nhận kho đã giữ hàng và xác nhận đơn. Dùng mục **5** để gửi lần lượt *Đóng gói xong → Chờ người giao hàng → Đang giao → Đã giao*. Lần cập nhật cuối kèm phiếu thu mẫu. Xem trạng thái đơn và tiền ở mục **2**.
 - **Thanh toán trực tuyến**. Tạo đơn chuyển khoản hoặc ví điện tử. Có thể chọn **3** trước để ghi nhớ kết quả giữ kho. Chọn **4** để nhận bản tin thu đã xác thực từ bộ mô phỏng, sau đó chọn **3** để xác nhận. Thử hủy ở mục **6** trước khi giao. Mục **2** hiển thị *Đang hoàn* và việc chờ kho xác nhận hoàn hàng nếu đã giữ kho. Gửi kết quả hoàn tại **7** và xác nhận hoàn kho tại **9**.
 - **Thu muộn**. Tạo đơn thanh toán trực tuyến rồi hủy trước khi thu. Chọn **4** cho đơn đã hủy để mô phỏng tiền đến muộn. Đơn vẫn ở *Đã hủy* và khoản thu được chuyển sang luồng hoàn.
 - **Chính sách thử**. Bản chạy thử dùng ngưỡng **2 lần hủy được chấp nhận trong 7 ngày**, tính theo thời điểm xử lý. Mục **10** hiển thị số lần hủy trong kỳ. Thay giới hạn, số ngày và lý do bằng cấu hình khi tạo `QuyDinhHuyDon`.
@@ -30,21 +31,26 @@ Sau khi build, chạy trong terminal VS Code từ thư mục gốc của kho.
 ./quan_ly_don_hang.exe --du-lieu data/ban_tin_nhom.txt
 ```
 
-`data/ban_tin_nhom.txt` mô phỏng 18 bản tin và 3 đơn. Đơn COD kết thúc ở **Đã giao / Đã thu**, đơn chuyển khoản ở **Đã hủy / Đã hoàn** và đơn ví nhận tiền muộn ở **Đã hủy / Đang hoàn**. Chạy chương trình không có tham số để mở lại menu tương tác.
+Với tùy chọn `--du-lieu`, bạn đặt hàng trên menu trước. Khi chọn **0** hoặc kết thúc đầu vào, chương trình đọc bản tin cho các mã đơn đã có và in kết quả. Tệp mẫu có 15 bản tin về kho, giao hàng, hủy và thanh toán. Để tái hiện ví dụ, dùng mục **11** và **1** lần lượt tạo ba đơn trong cùng phiên.
+
+| Đơn | Sản phẩm trong giỏ | Phương thức | Kết quả sau khi đọc tệp |
+| --- | --- | --- | --- |
+| DH-1 | 2 vở `SP-01` và 1 bút `SP-02` | COD | Đã giao, đã thu 40.000 đồng |
+| DH-2 | 1 vở `SP-01` | Chuyển khoản | Đã hủy, đã hoàn 15.000 đồng |
+| DH-3 | 1 bút `SP-02` | Ví điện tử | Đã hủy, đang hoàn 10.000 đồng |
 
 Bạn có thể sao chép và sửa file mẫu rồi truyền đường dẫn của file mới. Lưu bằng UTF-8, dùng một bản tin mỗi dòng và ngăn cách các cột bằng `|`. Dòng trống và dòng bắt đầu bằng `#` được bỏ qua. Các trường văn bản có thể chứa khoảng trắng và tiếng Việt có dấu. Cờ thành công/xác thực dùng `1` hoặc `0`. Số tiền là số nguyên VND.
 
 | Bản tin | Các cột sau tên bản tin |
 | --- | --- |
-| `NGUOI3` | `maThamChieu\|maKhach\|hoTen\|soDienThoai\|diaChi\|phuongThuc\|maSP\|tenSP\|soLuong\|donGia`. Thêm nhóm 4 cột sản phẩm nếu đơn có nhiều dòng hàng. Phương thức là `COD`, `CHUYEN_KHOAN` hoặc `VI_DIEN_TU`. |
-| `KHO` | `maThamChieu\|daGiuKho` |
-| `NGUOI5` | `maThamChieu\|trangThai`. Có thể nối thêm `\|maPhieuThu\|soTien\|thanhCong\|daXacThuc` cho bản tin COD. |
-| `THU_ONLINE` | `maThamChieu\|maGiaoDich\|kenh\|taiKhoanNhan\|soTien\|thanhCong\|daXacThuc` |
-| `HUY` | `maThamChieu\|maYeuCau\|maKhach\|lyDo` |
-| `HOAN_TIEN` | `maThamChieu\|maGiaoDich\|maHoanTien\|soTien\|thanhCong\|daXacThuc` |
-| `HOAN_KHO` | `maThamChieu` |
+| `KHO` | `maDon\|daGiuKho` |
+| `NGUOI5` | `maDon\|trangThai`. Có thể nối thêm `\|maPhieuThu\|soTien\|thanhCong\|daXacThuc` cho bản tin COD. |
+| `THU_ONLINE` | `maDon\|maGiaoDich\|kenh\|taiKhoanNhan\|soTien\|thanhCong\|daXacThuc` |
+| `HUY` | `maDon\|maYeuCau\|maKhach\|lyDo` |
+| `HOAN_TIEN` | `maDon\|maGiaoDich\|maHoanTien\|soTien\|thanhCong\|daXacThuc` |
+| `HOAN_KHO` | `maDon` |
 
-`NGUOI3` phải xuất hiện trước các bản tin về cùng đơn. Chương trình ánh xạ `maThamChieu` bên ngoài sang mã đơn nội bộ `DH-…` và in cả hai ở cuối lượt chạy. Bản tin người 5 dùng lần lượt `DongGoiXong`, `ChoShipper`, `DangGiao`, `DaGiao` sau khi đơn đã xác nhận. Mã hoàn được đối chiếu với mã do hệ thống phát, ví dụ `HT-DH-2` trong file mẫu. Nếu đổi thứ tự tạo đơn trong file, đối chiếu lại mã hoàn.
+Cột `maDon` phải trùng mã đơn đã được tạo trong phiên. Bản tin người 5 dùng lần lượt `DongGoiXong`, `ChoShipper`, `DangGiao`, `DaGiao` sau khi đơn đã xác nhận. Mã hoàn phải trùng mã do hệ thống phát, ví dụ `HT-DH-2` trong tệp mẫu.
 
 Mỗi lượt chạy bắt đầu với danh sách đơn mới và dùng chung một mốc thời gian cho các yêu cầu hủy trong file. Khi một dòng sai, chương trình in số dòng và xử lý tiếp các dòng sau. Mã thoát `1` báo có dòng bị từ chối hoặc lỗi đọc file. Các cờ xác thực trong file chỉ phục vụ mô phỏng.
 
@@ -80,7 +86,7 @@ bool daDat = gio.datHang(quyen, [&](const DuLieuDatHangTuGio& duLieu){
 
 `datHang()` kiểm tra quyền và tồn kho, rồi gửi `maGioHang`, `maKhachHang`, `chiTiet` và `tongTien`. Mỗi `DongDatHangTuGio` có `maSanPham`, `tenSanPham`, `soLuong` và `donGia`. Phần 4 lưu mã giỏ vào đơn và sao chép các dòng sản phẩm. Giá và tổng tiền từ giỏ phải là số nguyên đồng trong phạm vi `int64_t`. Phần 4 đối chiếu tổng tiền với tổng các dòng trước khi tạo đơn.
 
-Hàm nhận trả mã đơn sau khi lưu thành công. Dữ liệu sai gây ngoại lệ để màn hình đặt hàng hiển thị lý do và giỏ giữ lại sản phẩm. Giỏ mua ngay cũng dùng hàm nhận này qua `xacNhanMuaNgay()`. Mục **1** trong menu sử dụng `GioHangCaNhan` thật với phiên đăng nhập, danh mục sản phẩm và người nhận mẫu.
+Hàm nhận trả mã đơn sau khi lưu thành công. Dữ liệu sai gây ngoại lệ để màn hình đặt hàng hiển thị lý do và giỏ giữ lại sản phẩm. Giỏ mua ngay cũng dùng hàm nhận này qua `xacNhanMuaNgay()`. Mục **1** trong menu sử dụng `GioHangCaNhan` thật của phiên hiện tại. Người dùng chọn sản phẩm và nhập thông tin người nhận khi đặt hàng. Phiên khách và danh mục hai sản phẩm là dữ liệu chạy thử cho đến khi ghép phần đăng nhập và danh mục của nhóm.
 
 - **Kho**. Truyền kết quả giữ hàng từ luồng kho vào `xacNhanDon()`. Nếu `canHoanKho()` trả về `true` sau khi hủy, luồng kho cần hoàn hàng và gọi `ghiNhanHoanKho()` sau khi thành công. Việc gọi lại xác nhận chỉ trả kết quả đã ghi nhận.
 - **Người 5 – Vận hành**. `capNhatTuNguoi5()` gọi `getMaDon()`, `getTrangThaiMoi()`, `getKetQuaThuCOD()`. Nếu bản tin có phiếu thu, bộ chuyển tiếp kiểm tra mã đơn và ghi nhận tiền trước khi cập nhật trạng thái giao. Khi ghép nguồn thật, đổi phần ánh xạ trong bộ chuyển tiếp. Mô-đun này kiểm tra thứ tự trạng thái và lưu kết quả nhận được.
@@ -122,4 +128,4 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -Igio_hang src/ChiTietDonHang.
 ./kiem_thu_don_hang.exe
 ```
 
-Bộ kiểm thử bao gồm cả hai loại giỏ thật và bước đối chiếu tiền trước khi tạo đơn. Ngoài luồng đặt đơn, xác nhận, thu tiền, hủy và hoàn, bộ kiểm thử đối chiếu trạng thái từ file mẫu, kiểm tra việc tiếp tục sau dòng sai, ngăn dùng cùng giao dịch cho hai đơn và xử lý 1.000 đơn với 7.000 bản tin.
+Bộ kiểm thử bao gồm cả hai loại giỏ thật và bước đối chiếu tiền trước khi tạo đơn. Ngoài luồng đặt đơn, xác nhận, thu tiền, hủy và hoàn, bộ kiểm thử đối chiếu trạng thái từ file mẫu, kiểm tra việc tiếp tục sau dòng sai, ngăn dùng cùng giao dịch cho hai đơn và xử lý 1.000 đơn với 6.000 bản tin sau đặt hàng.

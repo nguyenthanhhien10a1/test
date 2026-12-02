@@ -50,13 +50,6 @@ bool docCo(const string& giaTri){
     return giaTri == "1";
 }
 
-PhuongThucThanhToan docPhuongThuc(const string& giaTri){
-    if (giaTri == "COD") return PhuongThucThanhToan::COD;
-    if (giaTri == "CHUYEN_KHOAN") return PhuongThucThanhToan::ChuyenKhoan;
-    if (giaTri == "VI_DIEN_TU") return PhuongThucThanhToan::ViDienTu;
-    throw invalid_argument("Phương thức thanh toán không hợp lệ");
-}
-
 TrangThaiDon docTrangThai(const string& giaTri){
     if (giaTri == "DongGoiXong") return TrangThaiDon::DongGoiXong;
     if (giaTri == "ChoShipper") return TrangThaiDon::ChoShipper;
@@ -69,20 +62,6 @@ void kiemTraSoCot(const vector<string>& cot, size_t soCot){
     if (cot.size() != soCot){
         throw invalid_argument("Sai số cột cho " + cot[0]);
     }
-}
-
-string taoDonTuDong(QuanLyDonHang& quanLy, const vector<string>& cot,
-                    const CauHinhCuaHang& cauHinh){
-    if (cot.size() < 11 || (cot.size() - 7) % 4 != 0){
-        throw invalid_argument("NGUOI3 cần thông tin đặt hàng và ít nhất một nhóm 4 cột sản phẩm");
-    }
-    DSCT ds;
-    for (size_t i = 7; i < cot.size(); i += 4){
-        ds.emplace_back(cot[i], cot[i + 1], docSo<int>(cot[i + 2], "Số lượng"),
-                        docSo<Tien>(cot[i + 3], "Đơn giá"));
-    }
-    return taoDonTuChiTiet(quanLy, cot[1], cot[2], {cot[3], cot[4], cot[5]},
-                           move(ds), docPhuongThuc(cot[6]), cauHinh);
 }
 
 bool xuLyBanTin(QuanLyDonHang& quanLy, const vector<string>& cot, const string& maDon, Time luc){
@@ -130,7 +109,7 @@ bool xuLyBanTin(QuanLyDonHang& quanLy, const vector<string>& cot, const string& 
 }
 
 KetQuaDocDuLieuNhom docDuLieuNhom(istream& nguon, QuanLyDonHang& quanLy,
-                                 const CauHinhCuaHang& cauHinh, Time luc, ostream& baoLoi){
+                                 Time luc, ostream& baoLoi){
     KetQuaDocDuLieuNhom kq;
     string dong;
     size_t soDong = 0;
@@ -147,22 +126,14 @@ KetQuaDocDuLieuNhom docDuLieuNhom(istream& nguon, QuanLyDonHang& quanLy,
         try {
             auto cot = tachCot(dong);
             if (cot.size() < 2 || cot[1].empty()){
-                throw invalid_argument("Thiếu mã tham chiếu của nhóm");
+                throw invalid_argument("Thiếu mã đơn hàng");
             }
-            const auto& maThamChieu = cot[1];
-            auto viTri = kq.maDon.find(maThamChieu);
-            if (cot[0] == "NGUOI3"){
-                if (viTri != kq.maDon.end()){
-                    throw invalid_argument("Trùng mã tham chiếu của nhóm");
-                }
-                kq.maDon.emplace(maThamChieu, taoDonTuDong(quanLy, cot, cauHinh));
-            } else {
-                if (viTri == kq.maDon.end()){
-                    throw invalid_argument("Chưa có đơn tương ứng với mã tham chiếu");
-                }
-                if (!xuLyBanTin(quanLy, cot, viTri->second, luc)){
-                    throw invalid_argument("Bản tin " + cot[0] + " bị từ chối theo quy tắc nghiệp vụ");
-                }
+            const string& maDon = cot[1];
+            if (!quanLy.timDon(maDon)){
+                throw invalid_argument("Không tìm thấy đơn hàng " + maDon);
+            }
+            if (!xuLyBanTin(quanLy, cot, maDon, luc)){
+                throw invalid_argument("Bản tin " + cot[0] + " bị từ chối theo quy tắc nghiệp vụ");
             }
             ++kq.soDongHopLe;
         } catch (const logic_error& loi){

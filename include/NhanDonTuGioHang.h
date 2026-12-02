@@ -2,7 +2,6 @@
 
 #include "KetNoiGioHang.h"
 #include "QuanLyDonHang.h"
-#include <optional>
 
 namespace banhang {
 
@@ -19,9 +18,5 @@ struct CauHinhCuaHang {
 string taoDonTuNguoi3(QuanLyDonHang& quanLy, const DuLieuDatHangTuGio& duLieu,
                       const NguoiNhan& nguoiNhan, PhuongThucThanhToan phuongThuc,
                       const CauHinhCuaHang& cauHinh);
-
-string taoDonTuChiTiet(QuanLyDonHang& quanLy, const string& maGioHang, const string& maKhachHang,
-                       const NguoiNhan& nguoiNhan, DSCT chiTiet, PhuongThucThanhToan phuongThuc,
-                       const CauHinhCuaHang& cauHinh, optional<Tien> tongTienTuGio = nullopt);
 
 }

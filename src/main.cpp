@@ -1,10 +1,12 @@
 #include "DocDuLieuNhom.h"
 #include "GioHangCaNhan.h"
+#include "NhanDonTuGioHang.h"
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
 
+#include <charconv>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -76,20 +78,12 @@ void inThongTinDon(const DonHang& don){
     }
 }
 
-int chayDuLieuNhom(const char* duongDan){
-    ifstream tep(duongDan);
-    if (!tep){
-        cerr << "Không mở được tệp dữ liệu: " << duongDan << '\n';
-        return 1;
-    }
-
-    QuanLyDonHang quanLy(QuyDinhHuyDon(2, 7, LY_DO_MAU));
-    auto kq = docDuLieuNhom(tep, quanLy, CUA_HANG_MAU, chrono::system_clock::now(), cerr);
-    cout << "Dữ liệu mô phỏng của nhóm: " << duongDan << '\n'
-         << kq.soDongHopLe << " dòng xử lý thành công, " << kq.soDongLoi << " dòng bị từ chối.\n";
-    for (const auto& muc : kq.maDon){
-        cout << "\nMã tham chiếu: " << muc.first << '\n';
-        inThongTinDon(*quanLy.timDon(muc.second));
+int chayDuLieuNhom(istream& tep, QuanLyDonHang& quanLy,
+                   const map<string, PhuongThucThanhToan>& dsMaDon){
+    auto kq = docDuLieuNhom(tep, quanLy, chrono::system_clock::now(), cerr);
+    cout << kq.soDongHopLe << " dòng xử lý thành công, " << kq.soDongLoi << " dòng bị từ chối.\n";
+    for (const auto& muc : dsMaDon){
+        inThongTinDon(*quanLy.timDon(muc.first));
     }
     return kq.soDongLoi == 0 && !kq.loiDoc ? 0 : 1;
 }
@@ -188,29 +182,58 @@ int main(int argc, char* argv[]){
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 #endif
+    ifstream tep;
     if (argc == 3 && string(argv[1]) == "--du-lieu"){
-        return chayDuLieuNhom(argv[2]);
-    }
-    if (argc != 1){
+        tep.open(argv[2]);
+        if (!tep){
+            cerr << "Không mở được tệp dữ liệu: " << argv[2] << '\n';
+            return 1;
+        }
+        cout << "Hãy đặt hàng từ giỏ. Khi kết thúc nhập, chương trình sẽ xử lý bản tin trong "
+             << argv[2] << ".\n";
+    } else if (argc != 1){
         cerr << "Cách dùng: quan_ly_don_hang.exe [--du-lieu <đường-dẫn-tệp>]\n";
         return 2;
     }
     QuanLyDonHang quanLy(QuyDinhHuyDon(2, 7, LY_DO_MAU));
     map<string, PhuongThucThanhToan> dsMaDon;
     uint64_t thuTuYeuCau = 0;
+    QuyenGioHang quyen{MA_KHACH_MAU, true};
+    GioHangCaNhan gio("GH-KH-01", quyen.maKhachHang, traCuuSanPhamMau);
 
     cout << "QUẢN LÝ ĐƠN HÀNG VÀ THANH TOÁN\n"
          << "Chạy thử với dữ liệu mẫu của kho, giao hàng và thanh toán. Ngưỡng hủy: 2 lần trong 7 ngày.\n";
     string chon;
-    while (docDong("\n1. Tạo đơn mẫu\n2. Xem đơn\n3. Xác nhận (kho mô phỏng đã giữ hàng)\n"
+    while (docDong("\n1. Đặt hàng từ giỏ hiện tại\n2. Xem đơn\n3. Xác nhận (kho mô phỏng đã giữ hàng)\n"
                    "4. Nhận kết quả thanh toán trực tuyến\n5. Nhận cập nhật đóng gói và giao hàng\n6. Yêu cầu hủy\n"
                    "7. Nhận kết quả hoàn tiền\n8. Thử gửi lại yêu cầu hoàn tiền\n"
-                   "9. Xác nhận hoàn kho mô phỏng\n10. Xem ngưỡng hủy\n0. Thoát\nChọn: ", chon)){
+                   "9. Xác nhận hoàn kho mô phỏng\n10. Xem ngưỡng hủy\n11. Thêm sản phẩm vào giỏ\n0. Kết thúc\nChọn: ", chon)){
         try {
             if (chon == "0"){
                 break;
             }
+            if (chon == "11"){
+                string maSanPham, nhap;
+                if (!docDong("Mã sản phẩm (SP-01: Vở, SP-02: Bút): ", maSanPham)
+                    || !docDong("Số lượng thêm: ", nhap)){
+                    break;
+                }
+                int soLuong = 0;
+                const char* cuoi = nhap.data() + nhap.size();
+                auto kq = from_chars(nhap.data(), cuoi, soLuong);
+                if (kq.ec != errc{} || kq.ptr != cuoi){
+                    cout << "Số lượng phải là số nguyên.\n";
+                    continue;
+                }
+                gio.themSanPham(quyen, maSanPham, soLuong);
+                gio.hienThiGioHang(quyen);
+                continue;
+            }
             if (chon == "1"){
+                if (!gio.kiemTraGioHang(quyen)){
+                    cout << "Giỏ chưa đủ điều kiện đặt hàng. Chọn 11 để thêm sản phẩm.\n";
+                    continue;
+                }
                 string kenh;
                 if (!docDong("1. COD | 2. Chuyển khoản | 3. Ví điện tử: ", kenh)){
                     break;
@@ -221,11 +244,12 @@ int main(int argc, char* argv[]){
                 }
                 auto pt = kenh == "1" ? PhuongThucThanhToan::COD
                     : kenh == "2" ? PhuongThucThanhToan::ChuyenKhoan : PhuongThucThanhToan::ViDienTu;
-                QuyenGioHang quyen{MA_KHACH_MAU, true};
-                GioHangCaNhan gio("GH-KH-01", quyen.maKhachHang, traCuuSanPhamMau);
-                gio.themSanPham(quyen, "SP-01", 2);
-                gio.themSanPham(quyen, "SP-02", 1);
-                NguoiNhan nguoiNhan{"Phan Văn A", "0900000000", "TP. Hồ Chí Minh"};
+                NguoiNhan nguoiNhan;
+                if (!docDong("Họ tên người nhận: ", nguoiNhan.hoTen)
+                    || !docDong("Số điện thoại: ", nguoiNhan.soDienThoai)
+                    || !docDong("Địa chỉ nhận hàng: ", nguoiNhan.diaChi)){
+                    break;
+                }
                 string ma;
                 bool daDat = gio.datHang(quyen, [&](const DuLieuDatHangTuGio& duLieu){
                     ma = taoDonTuNguoi3(quanLy, duLieu, nguoiNhan, pt, CUA_HANG_MAU);
@@ -289,5 +313,5 @@ int main(int argc, char* argv[]){
             cout << "Không thể xử lý: " << loi.what() << '\n';
         }
     }
-    return 0;
+    return tep.is_open() ? chayDuLieuNhom(tep, quanLy, dsMaDon) : 0;
 }

@@ -1,8 +1,10 @@
 #include "DocDuLieuNhom.h"
 #include "GioHangCaNhan.h"
 #include "GioHangMuaNgay.h"
-#include <cmath>
+#include "NhanDonTuGioHang.h"
 #include "ThanhToanCOD.h"
+
+#include <cmath>
 
 #include <fstream>
 #include <iostream>
@@ -469,17 +471,44 @@ void docFileMau(){
     KIEM_TRA(tep.is_open());
     QuanLyDonHang ql(QuyDinhHuyDon(2, 7, {LY_DO, "Thay đổi nhu cầu"}));
     ostringstream loi;
-    const auto kq = docDuLieuNhom(tep, ql, {"NH_MAU", "TK_MAU", "VI_MAU", "TAI_KHOAN_VI_MAU"}, MOC, loi);
-    KIEM_TRA(kq.soDongHopLe == 18 && kq.soDongLoi == 0 && !kq.loiDoc && loi.str().empty());
-    KIEM_TRA(kq.maDon.size() == 3);
-    const auto* cod = ql.timDon(kq.maDon.at("GH-COD"));
-    const auto* ck = ql.timDon(kq.maDon.at("GH-CK"));
-    const auto* vi = ql.timDon(kq.maDon.at("GH-VI"));
+    const QuyenGioHang quyen{"KH-01", true};
+    GioHangCaNhan gio("GH-KH-01", quyen.maKhachHang,
+        [](const string& ma, ThongTinSanPhamGioHang& sanPham){
+            if (ma == "SP1"){
+                sanPham = {"Vở", 15000, 10, 0};
+                return true;
+            }
+            if (ma == "SP2"){
+                sanPham = {"Bút", 10000, 5, 2};
+                return true;
+            }
+            return false;
+        });
+    const CauHinhCuaHang cauHinh{"NH_MAU", "TK_MAU", "VI_MAU", "TAI_KHOAN_VI_MAU"};
+    auto datHang = [&](PT pt){
+        string maDon;
+        KIEM_TRA(gio.datHang(quyen, [&](const DuLieuDatHangTuGio& duLieu){
+            maDon = taoDonTuNguoi3(ql, duLieu, NGUOI_NHAN, pt, cauHinh);
+            return true;
+        }));
+        return ql.timDon(maDon);
+    };
+    gio.themSanPham(quyen, "SP1", 2);
+    gio.themSanPham(quyen, "SP2", 1);
+    const auto* cod = datHang(PT::COD);
+    gio.themSanPham(quyen, "SP1", 1);
+    const auto* ck = datHang(PT::ChuyenKhoan);
+    gio.themSanPham(quyen, "SP2", 1);
+    const auto* vi = datHang(PT::ViDienTu);
+    KIEM_TRA(cod && ck && vi);
+
+    const auto kq = docDuLieuNhom(tep, ql, MOC, loi);
+    KIEM_TRA(kq.soDongHopLe == 15 && kq.soDongLoi == 0 && !kq.loiDoc && loi.str().empty());
     KIEM_TRA(cod->getChiTiet().size() == 2 && cod->tinhTongTien() == TONG);
-    KIEM_TRA(cod->getNguoiNhan().soDienThoai == "0900000001");
+    KIEM_TRA(cod->getNguoiNhan().soDienThoai == NGUOI_NHAN.soDienThoai);
     KIEM_TRA(cod->getTrangThai() == TD::DaGiao && cod->getThanhToan().getTrangThai() == TT::DaThu);
     KIEM_TRA(ck->getTrangThai() == TD::DaHuy && ck->getThanhToan().getTrangThai() == TT::DaHoan);
-    KIEM_TRA(!ck->canHoanKho() && ql.demLanHuyTrongKy("KH-02", MOC) == 1);
+    KIEM_TRA(!ck->canHoanKho() && ql.demLanHuyTrongKy("KH-01", MOC) == 2);
     KIEM_TRA(vi->getTrangThai() == TD::DaHuy && vi->getThanhToan().getTrangThai() == TT::DangHoan);
 }
 
@@ -487,62 +516,60 @@ void duLieuNgoaiSaiVaPhucHoi(){
     istringstream tep(
         "\xEF\xBB\xBF" "# Dữ liệu CRLF có BOM\r\n"
         "\r\n"
-        "NGUOI5|C1|DaGiao\r\n"
-        "NGUOI3|C1|KH|A|0901|Huế|COD|SP1|Vở|2|15000|SP2|Bút|1|\r\n"
-        "NGUOI3|C1|KH|A|0901|Huế|COD|SP1|Vở|2147483648|1\r\n"
-        "NGUOI3|C1|KH|A|0901|Huế|COD|SP1|Vở|1|9223372036854775808\r\n"
-        "NGUOI3|C1|KH|A|0901|Huế|COD|SP1|Vở|2|9223372036854775807\r\n"
-        "NGUOI3| C1 |KH|A|0901|Huế|COD|SP1|Vở|2|15000\r\n"
-        "NGUOI3|C1|KH|B|0902|Huế|COD|SP1|Vở|1|1\r\n"
-        "KHO|C1|true\r\n"
-        "KHO|C1|1\r\n"
-        "NGUOI5|C1|DaGiao|PT-1|30000|1|1\r\n"
-        "NGUOI5|C1|DongGoiXong\r\n"
-        "NGUOI5|C1|ChoShipper\r\n"
-        "NGUOI5|C1|DangGiao\r\n"
-        "NGUOI5|C1|DaGiao|PT-1|30000x|1|1\r\n"
-        "NGUOI5|C1|DaGiao|PT-1|29999|1|1\r\n"
-        "NGUOI5|C1|DaGiao|PT-1|30000|1|1\r\n"
-        "NGUOI5|C1|DaGiao|PT-1|30000|1|1");
+        "KHO|DH-2|1\r\n"
+        "NGUOI3|DH-2|KH|A|0901|Huế|COD|SP1|Vở|2|15000\r\n"
+        "NGUOI3|DH-1|KH|A|0901|Huế|COD|SP1|Vở|2|15000\r\n"
+        "KHO|DH-1|true\r\n"
+        "KHO|DH-1|1\r\n"
+        "NGUOI5|DH-1|DaGiao|PT-1|40000|1|1\r\n"
+        "NGUOI5| DH-1 |DongGoiXong\r\n"
+        "NGUOI5|DH-1|ChoShipper\r\n"
+        "NGUOI5|DH-1|DangGiao\r\n"
+        "NGUOI5|DH-1|DaGiao|PT-1|40000x|1|1\r\n"
+        "NGUOI5|DH-1|DaGiao|PT-1|9223372036854775808|1|1\r\n"
+        "NGUOI5|DH-1|DaGiao|PT-1|29999|1|1\r\n"
+        "NGUOI5|DH-1|DaGiao|PT-1|40000|1|1\r\n"
+        "NGUOI5|DH-1|DaGiao|PT-1|40000|1|1");
     auto ql = quanLyMau();
+    string ma = taoDonMau(ql);
     ostringstream loi;
-    auto kq = docDuLieuNhom(tep, ql, CUA_HANG, MOC, loi);
-    KIEM_TRA(kq.soDongHopLe == 7 && kq.soDongLoi == 10 && !kq.loiDoc);
-    KIEM_TRA(loi.str().find("Dòng 3: ") != string::npos);
-    KIEM_TRA(loi.str().find("Dòng 9: Trùng mã") != string::npos);
-    KIEM_TRA(loi.str().find("Dòng 16: ") != string::npos);
-    KIEM_TRA(kq.maDon.size() == 1);
-    const auto* don = ql.timDon(kq.maDon.at("C1"));
+    auto kq = docDuLieuNhom(tep, ql, MOC, loi);
+    KIEM_TRA(kq.soDongHopLe == 6 && kq.soDongLoi == 8 && !kq.loiDoc);
+    KIEM_TRA(loi.str().find("Dòng 3: Không tìm thấy đơn hàng DH-2") != string::npos);
+    KIEM_TRA(loi.str().find("Dòng 5: Loại bản tin không hợp lệ") != string::npos);
+    KIEM_TRA(loi.str().find("Dòng 12: ") != string::npos);
+    KIEM_TRA(!ql.timDon("DH-2"));
+    const auto* don = ql.timDon(ma);
     KIEM_TRA(don->getTrangThai() == TD::DaGiao && don->getThanhToan().getTrangThai() == TT::DaThu);
-    KIEM_TRA(don->getNguoiNhan().hoTen == "A" && don->tinhTongTien() == 30000);
+    KIEM_TRA(don->getNguoiNhan().hoTen == NGUOI_NHAN.hoTen && don->tinhTongTien() == TONG);
 
     istringstream hong;
     hong.setstate(ios::badbit);
-    auto kqHong = docDuLieuNhom(hong, ql, CUA_HANG, MOC, loi);
-    KIEM_TRA(kqHong.loiDoc && kqHong.maDon.empty());
+    auto kqHong = docDuLieuNhom(hong, ql, MOC, loi);
+    KIEM_TRA(kqHong.loiDoc && kqHong.soDongHopLe == 0);
 }
 
 void duLieuNhieuDon(){
     constexpr int SO_DON = 1000;
+    auto ql = quanLyMau();
+    vector<string> dsMa;
     ostringstream duLieu;
     for (int i = 0; i < SO_DON; ++i){
-        string ma = "GH-" + to_string(i);
-        duLieu << "NGUOI3|" << ma << "|KH|A|0901|Huế|COD|SP1|Vở|1|15000\n"
-               << "KHO|" << ma << "|1\n"
+        string ma = taoDonMau(ql);
+        dsMa.push_back(ma);
+        duLieu << "KHO|" << ma << "|1\n"
                << "NGUOI5|" << ma << "|DongGoiXong\n"
                << "NGUOI5|" << ma << "|ChoShipper\n"
                << "NGUOI5|" << ma << "|DangGiao\n"
-               << "NGUOI5|" << ma << "|DaGiao|PT-" << i << "|15000|1|1\n"
-               << "NGUOI5|" << ma << "|DaGiao|PT-" << i << "|15000|1|1\n";
+               << "NGUOI5|" << ma << "|DaGiao|PT-" << i << "|" << TONG << "|1|1\n"
+               << "NGUOI5|" << ma << "|DaGiao|PT-" << i << "|" << TONG << "|1|1\n";
     }
     istringstream tep(duLieu.str());
     ostringstream loi;
-    auto ql = quanLyMau();
-    auto kq = docDuLieuNhom(tep, ql, CUA_HANG, MOC, loi);
-    KIEM_TRA(kq.maDon.size() == SO_DON);
-    KIEM_TRA(kq.soDongHopLe == 7 * SO_DON && kq.soDongLoi == 0 && !kq.loiDoc);
-    for (const auto& muc : kq.maDon){
-        const auto* don = ql.timDon(muc.second);
+    auto kq = docDuLieuNhom(tep, ql, MOC, loi);
+    KIEM_TRA(kq.soDongHopLe == 6 * SO_DON && kq.soDongLoi == 0 && !kq.loiDoc);
+    for (const auto& ma : dsMa){
+        const auto* don = ql.timDon(ma);
         KIEM_TRA(don->getTrangThai() == TD::DaGiao && don->getThanhToan().getTrangThai() == TT::DaThu);
     }
 }
@@ -566,7 +593,7 @@ int main(){
         {"Mỗi phiếu thu hoặc giao dịch chỉ thuộc một đơn", giaoDichChiThuChoMotDon},
         {"Đọc file mẫu của nhóm và xử lý 3 phương thức", docFileMau},
         {"Đọc UTF-8 BOM, CRLF và tiếp tục sau dữ liệu lỗi", duLieuNgoaiSaiVaPhucHoi},
-        {"Xử lý 1000 đơn và 7000 bản tin", duLieuNhieuDon}
+        {"Xử lý 1000 đơn và 6000 bản tin sau đặt hàng", duLieuNhieuDon}
     };
     int dat = 0;
     int tong = 0;

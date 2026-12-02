@@ -35,18 +35,11 @@ string taoDonTuNguoi3(QuanLyDonHang& quanLy, const DuLieuDatHangTuGio& duLieu,
     for (const DongDatHangTuGio& dong : duLieu.chiTiet){
         chiTiet.emplace_back(dong.maSanPham, dong.tenSanPham, dong.soLuong, doiSangDong(dong.donGia));
     }
-    return taoDonTuChiTiet(quanLy, duLieu.maGioHang, duLieu.maKhachHang, nguoiNhan,
-                           move(chiTiet), phuongThuc, cauHinh, doiSangDong(duLieu.tongTien));
-}
-
-string taoDonTuChiTiet(QuanLyDonHang& quanLy, const string& maGioHang, const string& maKhachHang,
-                       const NguoiNhan& nguoiNhan, DSCT chiTiet, PhuongThucThanhToan phuongThuc,
-                       const CauHinhCuaHang& cauHinh, optional<Tien> tongTienTuGio){
-    if (maGioHang.find_first_not_of(" \t\r\n") == string::npos){
+    if (duLieu.maGioHang.find_first_not_of(" \t\r\n") == string::npos){
         throw invalid_argument("Thiếu mã giỏ hàng");
     }
     Tien tong = tinhTongChiTiet(chiTiet);
-    if (tongTienTuGio && *tongTienTuGio != tong){
+    if (doiSangDong(duLieu.tongTien) != tong){
         throw invalid_argument("Tổng tiền từ giỏ khác tổng các dòng sản phẩm");
     }
     string maDon = quanLy.taoMaDon();
@@ -64,7 +57,7 @@ string taoDonTuChiTiet(QuanLyDonHang& quanLy, const string& maGioHang, const str
             maDon, tong, cauHinh.nhaCungCap, cauHinh.maViNhan, cauHinh.guiHoanVi);
         break;
     }
-    DonHang don(maDon, maKhachHang, nguoiNhan, move(chiTiet), move(thanhToan), maGioHang);
+    DonHang don(maDon, duLieu.maKhachHang, nguoiNhan, move(chiTiet), move(thanhToan), duLieu.maGioHang);
     if (!quanLy.taoDon(move(don))){
         throw logic_error("Trùng mã đơn hàng");
     }

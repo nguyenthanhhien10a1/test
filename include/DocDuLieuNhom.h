@@ -8,15 +8,13 @@ namespace mo_phong {
 using namespace std;
 
 struct KetQuaDocDuLieuNhom {
-    // Ánh xạ mã tham chiếu trong tệp sang mã đơn nội bộ.
-    map<string, string> maDon;
     size_t soDongHopLe = 0;
     size_t soDongLoi = 0;
     bool loiDoc = false;
 };
 
 KetQuaDocDuLieuNhom docDuLieuNhom(istream& nguon, banhang::QuanLyDonHang& quanLy,
-                                 const CauHinhCuaHang& cauHinh, banhang::Time luc,
+                                 banhang::Time luc,
                                  ostream& baoLoi);
 
 }

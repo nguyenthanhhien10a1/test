@@ -1,15 +1,12 @@
 #pragma once
 
-#include "NhanDonTuGioHang.h"
+#include "QuanLyDonHang.h"
 #include <optional>
 #include <utility>
 
 namespace mo_phong {
 
 using namespace std;
-
-using banhang::CauHinhCuaHang;
-using banhang::PhuongThucThanhToan;
 
 class DuLieuVanHanhNguoi5 {
 private:
