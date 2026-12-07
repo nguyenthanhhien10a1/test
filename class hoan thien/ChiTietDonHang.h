@@ -9,12 +9,14 @@ using namespace std;
 
 class ChiTietDonHang {
 private:
-    string maSP, tenSPLucDat;
+    string maSP;
+    string tenSPLucDat;
     int soLuong;
     Tien donGiaLucDat;
 
 public:
-    ChiTietDonHang(string ma, string ten, int sl, Tien gia);
+    ChiTietDonHang(string maSP, string tenSP, int soLuong, Tien donGia);
+
     string getmasp() const{
         return this->maSP;
     }

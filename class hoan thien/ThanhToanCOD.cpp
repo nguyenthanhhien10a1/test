@@ -7,10 +7,6 @@ namespace banhang {
 
 ThanhToanCOD::ThanhToanCOD(string ma, Tien tien) : ThanhToan(move(ma), tien){}
 
-bool ThanhToanCOD::coTheXacNhan() const {
-    return gettrangthai() == TrangThaiTien::ChuaThu;
-}
-
 bool ThanhToanCOD::ghiNhanThuTien(const KQThu& kq){
     if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getmadon()
         || kq.soTien != getsotien() || kq.kenh != "COD"
@@ -18,18 +14,20 @@ bool ThanhToanCOD::ghiNhanThuTien(const KQThu& kq){
         return false;
     }
     if (gettrangthai() == TrangThaiTien::DaThu){
-        return kq.maGiaoDich == maPhieuThu;
+        return kq.maGiaoDich == this->maPhieuThu;
     }
     if (gettrangthai() != TrangThaiTien::ChuaThu){
         return false;
     }
-    maPhieuThu = kq.maGiaoDich;
+    this->maPhieuThu = kq.maGiaoDich;
     return chuyenTrangThaiTien(TrangThaiTien::DaThu);
 }
 
 bool ThanhToanCOD::xuLyKhiHuy(){
-    return gettrangthai() == TrangThaiTien::DaHuy
-        || chuyenTrangThaiTien(TrangThaiTien::DaHuy);
+    if (gettrangthai() == TrangThaiTien::DaHuy){
+        return true;
+    }
+    return chuyenTrangThaiTien(TrangThaiTien::DaHuy);
 }
 
 }

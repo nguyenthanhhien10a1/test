@@ -10,17 +10,21 @@ ThanhToanViDienTu::ThanhToanViDienTu(string ma, Tien tien, string nhaCC, string 
                                     GuiYeuCauHoan guiHoan)
     : ThanhToanOnline(move(ma), tien), nhaCungCap(move(nhaCC)),
       maViNhan(move(vi)), guiHoan(move(guiHoan)){
-    if (nhaCungCap.empty() || maViNhan.empty()){
+    if (this->nhaCungCap.empty() || this->maViNhan.empty()){
         throw invalid_argument("Thiếu cấu hình ví điện tử");
     }
 }
 
 bool ThanhToanViDienTu::xacMinhGiaoDich(const KQThu& kq) const {
-    return kq.kenh == "VI_DIEN_TU:" + nhaCungCap && kq.taiKhoanNhan == maViNhan;
+    string kenh = "VI_DIEN_TU:" + this->nhaCungCap;
+    return kq.kenh == kenh && kq.taiKhoanNhan == this->maViNhan;
 }
 
 bool ThanhToanViDienTu::yeuCauHoanTien(const string& maHoan){
-    return !guiHoan || guiHoan(maHoan, getmagiaodich(), getsotien());
+    if (!this->guiHoan){
+        return true;
+    }
+    return this->guiHoan(maHoan, getmagiaodich(), getsotien());
 }
 
 }

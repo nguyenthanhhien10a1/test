@@ -31,12 +31,18 @@ bool QuanLyDonHang::taoDon(DonHang don){
 
 const DonHang* QuanLyDonHang::timDon(const string& ma) const {
     auto viTri = dsDon.find(ma);
-    return viTri == dsDon.end() ? nullptr : &viTri->second;
+    if (viTri == this->dsDon.end()){
+        return nullptr;
+    }
+    return &viTri->second;
 }
 
 const YeuCauHuyDon* QuanLyDonHang::timYeuCauHuy(const string& ma) const {
     auto viTri = lichSuHuy.find(ma);
-    return viTri == lichSuHuy.end() ? nullptr : &viTri->second;
+    if (viTri == this->lichSuHuy.end()){
+        return nullptr;
+    }
+    return &viTri->second;
 }
 
 bool QuanLyDonHang::xacNhanDon(const string& ma, bool daGiuKho){
@@ -45,10 +51,13 @@ bool QuanLyDonHang::xacNhanDon(const string& ma, bool daGiuKho){
 }
 
 KetQuaHuy QuanLyDonHang::xuLyYeuCauHuy(YeuCauHuyDon yc, Time luc){
-    if (const auto* cu = timYeuCauHuy(yc.maYeuCau)){
-        bool giongNhau = cu->maDon == yc.maDon && cu->maKhach == yc.maKhach
-            && cu->lyDo == yc.lyDo && cu->thoiDiemGui == yc.thoiDiemGui;
-        return giongNhau ? cu->ketQua : KetQuaHuy::TuChoi;
+    const YeuCauHuyDon* yeuCauCu = timYeuCauHuy(yc.maYeuCau);
+    if (yeuCauCu){
+        if (yeuCauCu->maDon == yc.maDon && yeuCauCu->maKhach == yc.maKhach
+            && yeuCauCu->lyDo == yc.lyDo && yeuCauCu->thoiDiemGui == yc.thoiDiemGui){
+            return yeuCauCu->ketQua;
+        }
+        return KetQuaHuy::TuChoi;
     }
 
     auto viTri = dsDon.find(yc.maDon);
@@ -71,7 +80,7 @@ KetQuaHuy QuanLyDonHang::xuLyYeuCauHuy(YeuCauHuyDon yc, Time luc){
     lichSuHuy.try_emplace(maYeuCau, move(yc));
 
     if (ketQua == KetQuaHuy::ChapNhan){
-        auto& don = viTri->second;
+        DonHang& don = viTri->second;
         don.danhDauHuy();
         don.thanhToan->xuLyKhiHuy();
     }
@@ -89,7 +98,7 @@ bool QuanLyDonHang::ghiNhanThuTien(const KQThu& kq){
         return false;
     }
 
-    auto& don = viTri->second;
+    DonHang& don = viTri->second;
     if (kq.kenh == "COD" && don.trangThai != TrangThaiDon::DangGiao
         && !(don.trangThai == TrangThaiDon::DaGiao
              && don.thanhToan->gettrangthai() == TrangThaiTien::DaThu)){
@@ -101,12 +110,12 @@ bool QuanLyDonHang::ghiNhanThuTien(const KQThu& kq){
     if (daGhiNhan != maDonTheoGiaoDich.end() && daGhiNhan->second != kq.maDon){
         return false;
     }
-    auto truoc = don.thanhToan->gettrangthai();
+    TrangThaiTien trangThaiTienTruoc = don.thanhToan->gettrangthai();
     if (!don.thanhToan->ghiNhanThuTien(kq)){
         return false;
     }
     maDonTheoGiaoDich.try_emplace(move(khoa), kq.maDon);
-    if (don.trangThai == TrangThaiDon::DaHuy && truoc == TrangThaiTien::DaHuy){
+    if (don.trangThai == TrangThaiDon::DaHuy && trangThaiTienTruoc == TrangThaiTien::DaHuy){
         don.thanhToan->xuLyKhiHuy();
     }
     return true;
@@ -130,7 +139,7 @@ bool QuanLyDonHang::ghiNhanHoanKho(const string& ma){
     if (viTri == dsDon.end()){
         return false;
     }
-    auto& don = viTri->second;
+    DonHang& don = viTri->second;
     if (don.daHoanKho){
         return true;
     }

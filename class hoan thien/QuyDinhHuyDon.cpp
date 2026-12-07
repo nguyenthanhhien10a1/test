@@ -1,6 +1,5 @@
 #include "QuyDinhHuyDon.h"
 
-#include <algorithm>
 #include <stdexcept>
 #include <utility>
 
@@ -10,20 +9,27 @@ namespace banhang {
 
 QuyDinhHuyDon::QuyDinhHuyDon(int toiDa, int soNgay, vector<string> lyDo)
     : soLanToiDa(toiDa), soNgayXet(soNgay), dsLyDo(move(lyDo)){
-    if (soLanToiDa < 0 || soNgayXet <= 0 || dsLyDo.empty()
-        || any_of(dsLyDo.begin(), dsLyDo.end(), [](const string& lyDo){
-            return lyDo.find_first_not_of(" \t\r\n") == string::npos;
-        })){
+    if (this->soLanToiDa < 0 || this->soNgayXet <= 0 || this->dsLyDo.empty()){
         throw invalid_argument("Cấu hình hủy đơn không hợp lệ");
+    }
+    for (const string& lyDoHuy : this->dsLyDo){
+        if (lyDoHuy.find_first_not_of(" \t\r\n") == string::npos){
+            throw invalid_argument("Cấu hình hủy đơn không hợp lệ");
+        }
     }
 }
 
 bool QuyDinhHuyDon::kiemTraNguong(int soLan) const {
-    return soLan >= 0 && soLan < soLanToiDa;
+    return soLan >= 0 && soLan < this->soLanToiDa;
 }
 
 bool QuyDinhHuyDon::kiemTraLyDo(const string& lyDo) const {
-    return find(dsLyDo.begin(), dsLyDo.end(), lyDo) != dsLyDo.end();
+    for (const string& lyDoHuy : this->dsLyDo){
+        if (lyDoHuy == lyDo){
+            return true;
+        }
+    }
+    return false;
 }
 
 }

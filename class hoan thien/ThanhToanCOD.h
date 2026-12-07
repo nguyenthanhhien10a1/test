@@ -12,7 +12,10 @@ private:
 
 public:
     ThanhToanCOD(string ma, Tien tien);
-    bool coTheXacNhan() const override;
+    bool coTheXacNhan() const override{
+        return gettrangthai() == TrangThaiTien::ChuaThu;
+    }
+
     bool ghiNhanThuTien(const KQThu& kq) override;
     bool xuLyKhiHuy() override;
 };

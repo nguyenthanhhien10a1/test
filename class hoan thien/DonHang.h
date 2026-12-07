@@ -12,20 +12,24 @@ class DonHang {
     friend class QuanLyDonHang;
 
 private:
-    string maDon, maKhach, maGioHang;
+    string maDon;
+    string maKhach;
+    string maGioHang;
     NguoiNhan nguoiNhan;
     DSCT dsChiTiet;
     unique_ptr<ThanhToan> thanhToan;
     TrangThaiDon trangThai = TrangThaiDon::ChoXacNhan;
-    bool daGiuKho = false, daHoanKho = false;
+    bool daGiuKho = false;
+    bool daHoanKho = false;
 
     bool xacNhan(bool giuKhoThanhCong);
     bool danhDauHuy();
     bool chuyenTrangThai(TrangThaiDon moi);
 
 public:
-    DonHang(string ma, string kh, NguoiNhan nh, DSCT ct,
-            unique_ptr<ThanhToan> tt, string maGioHang = {});
+    DonHang(string maDon, string maKhach, NguoiNhan nguoiNhan, DSCT dsChiTiet,
+            unique_ptr<ThanhToan> thanhToan, string maGioHang = {});
+
     string getmadon() const{
         return this->maDon;
     }
@@ -47,7 +51,9 @@ public:
     const ThanhToan& getthanhtoan() const{
         return *this->thanhToan;
     }
-    Tien tinhTongTien() const;
+    Tien tinhTongTien() const{
+        return tinhTongChiTiet(this->dsChiTiet);
+    }
     bool coTheHuy() const;
     bool canHoanKho() const;
 };

@@ -8,7 +8,8 @@ using namespace std;
 
 class ThanhToanOnline : public ThanhToan {
 private:
-    string maGiaoDich, maHoanTien;
+    string maGiaoDich;
+    string maHoanTien;
 
 protected:
     ThanhToanOnline(string ma, Tien tien);
@@ -22,7 +23,10 @@ public:
     string getmahoantien() const override{
         return this->maHoanTien;
     }
-    bool coTheXacNhan() const override final;
+    bool coTheXacNhan() const override final{
+        return gettrangthai() == TrangThaiTien::DaThu;
+    }
+
     bool ghiNhanThuTien(const KQThu& kq) override final;
     bool xuLyKhiHuy() override final;
     bool ghiNhanHoanTien(const KQHoan& kq) override final;

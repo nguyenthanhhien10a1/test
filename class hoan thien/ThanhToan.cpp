@@ -7,19 +7,31 @@ using namespace std;
 namespace banhang {
 
 ThanhToan::ThanhToan(string ma, Tien tien) : maDon(move(ma)), soTien(tien){
-    if (maDon.empty() || soTien < 0){
+    if (this->maDon.empty() || this->soTien < 0){
         throw invalid_argument("Mã đơn hoặc số tiền thanh toán không hợp lệ");
     }
 }
 
 bool ThanhToan::chuyenTrangThaiTien(TrangThaiTien moi){
-    using TT = TrangThaiTien;
-    bool hopLe = (trangThai == TT::ChuaThu && (moi == TT::DaThu || moi == TT::DaHuy))
-        || (trangThai == TT::DaHuy && moi == TT::DaThu)
-        || (trangThai == TT::DaThu && moi == TT::DangHoan)
-        || (trangThai == TT::DangHoan && moi == TT::DaHoan);
+    bool hopLe;
+    switch (this->trangThai){
+    case TrangThaiTien::ChuaThu:
+        hopLe = (moi == TrangThaiTien::DaThu || moi == TrangThaiTien::DaHuy);
+        break;
+    case TrangThaiTien::DaHuy:
+        hopLe = (moi == TrangThaiTien::DaThu);
+        break;
+    case TrangThaiTien::DaThu:
+        hopLe = (moi == TrangThaiTien::DangHoan);
+        break;
+    case TrangThaiTien::DangHoan:
+        hopLe = (moi == TrangThaiTien::DaHoan);
+        break;
+    default:
+        return false;
+    }
     if (hopLe){
-        trangThai = moi;
+        this->trangThai = moi;
     }
     return hopLe;
 }

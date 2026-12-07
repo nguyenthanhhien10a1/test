@@ -7,10 +7,6 @@ namespace banhang {
 
 ThanhToanOnline::ThanhToanOnline(string ma, Tien tien) : ThanhToan(move(ma), tien){}
 
-bool ThanhToanOnline::coTheXacNhan() const {
-    return gettrangthai() == TrangThaiTien::DaThu;
-}
-
 bool ThanhToanOnline::ghiNhanThuTien(const KQThu& kq){
     if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getmadon()
         || kq.soTien != getsotien()
@@ -18,13 +14,13 @@ bool ThanhToanOnline::ghiNhanThuTien(const KQThu& kq){
         || !xacMinhGiaoDich(kq)){
         return false;
     }
-    if (!maGiaoDich.empty()){
-        return kq.maGiaoDich == maGiaoDich;
+    if (!this->maGiaoDich.empty()){
+        return kq.maGiaoDich == this->maGiaoDich;
     }
     if (gettrangthai() != TrangThaiTien::ChuaThu && gettrangthai() != TrangThaiTien::DaHuy){
         return false;
     }
-    maGiaoDich = kq.maGiaoDich;
+    this->maGiaoDich = kq.maGiaoDich;
     return chuyenTrangThaiTien(TrangThaiTien::DaThu);
 }
 
@@ -33,10 +29,13 @@ bool ThanhToanOnline::xuLyKhiHuy(){
     case TrangThaiTien::ChuaThu:
         return chuyenTrangThaiTien(TrangThaiTien::DaHuy);
     case TrangThaiTien::DaThu:
-        if (maHoanTien.empty()){
-            maHoanTien = "HT-" + getmadon();
+        if (this->maHoanTien.empty()){
+            this->maHoanTien = "HT-" + getmadon();
         }
-        return yeuCauHoanTien(maHoanTien) && chuyenTrangThaiTien(TrangThaiTien::DangHoan);
+        if (!yeuCauHoanTien(this->maHoanTien)){
+            return false;
+        }
+        return chuyenTrangThaiTien(TrangThaiTien::DangHoan);
     case TrangThaiTien::DaHuy:
     case TrangThaiTien::DangHoan:
     case TrangThaiTien::DaHoan:
@@ -47,12 +46,14 @@ bool ThanhToanOnline::xuLyKhiHuy(){
 
 bool ThanhToanOnline::ghiNhanHoanTien(const KQHoan& kq){
     if (!kq.thanhCong || !kq.daXacThuc || kq.maDon != getmadon()
-        || kq.soTien != getsotien() || maHoanTien.empty()
-        || kq.maGiaoDich != maGiaoDich || kq.maHoanTien != maHoanTien){
+        || kq.soTien != getsotien() || this->maHoanTien.empty()
+        || kq.maGiaoDich != this->maGiaoDich || kq.maHoanTien != this->maHoanTien){
         return false;
     }
-    return gettrangthai() == TrangThaiTien::DaHoan
-        || chuyenTrangThaiTien(TrangThaiTien::DaHoan);
+    if (gettrangthai() == TrangThaiTien::DaHoan){
+        return true;
+    }
+    return chuyenTrangThaiTien(TrangThaiTien::DaHoan);
 }
 
 }

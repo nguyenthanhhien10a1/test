@@ -20,24 +20,23 @@ bool soDienThoaiHopLe(const string& so){
 
 }
 
-DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhToan> tt, string maGioHang)
-    : maDon(move(ma)), maKhach(move(kh)), maGioHang(move(maGioHang)), nguoiNhan(move(nh)),
-      dsChiTiet(move(ct)), thanhToan(move(tt)){
-    if (!coNoiDung(maDon) || !coNoiDung(maKhach) || !coNoiDung(nguoiNhan.hoTen)
-        || !coNoiDung(nguoiNhan.diaChi)
-        || !soDienThoaiHopLe(nguoiNhan.soDienThoai)
-        || dsChiTiet.empty()){
+DonHang::DonHang(string maDon, string maKhach, NguoiNhan nguoiNhan, DSCT dsChiTiet,
+                 unique_ptr<ThanhToan> thanhToan, string maGioHang)
+    : maDon(move(maDon)), maKhach(move(maKhach)), maGioHang(move(maGioHang)),
+      nguoiNhan(move(nguoiNhan)), dsChiTiet(move(dsChiTiet)), thanhToan(move(thanhToan)){
+    if (!coNoiDung(this->maDon) || !coNoiDung(this->maKhach) || this->dsChiTiet.empty()){
+        throw invalid_argument("Thiếu thông tin đơn hàng hoặc người nhận");
+    }
+    if (!coNoiDung(this->nguoiNhan.hoTen) || !coNoiDung(this->nguoiNhan.diaChi)
+        || !soDienThoaiHopLe(this->nguoiNhan.soDienThoai)){
         throw invalid_argument("Thiếu thông tin đơn hàng hoặc người nhận");
     }
     Tien tong = tinhTongTien();
-    if (!thanhToan || thanhToan->getmadon() != maDon || thanhToan->getsotien() != tong
-        || thanhToan->gettrangthai() != TrangThaiTien::ChuaThu){
+    if (!this->thanhToan || this->thanhToan->getmadon() != this->maDon
+        || this->thanhToan->getsotien() != tong
+        || this->thanhToan->gettrangthai() != TrangThaiTien::ChuaThu){
         throw invalid_argument("Thanh toán ban đầu không khớp đơn hàng");
     }
-}
-
-Tien DonHang::tinhTongTien() const{
-    return tinhTongChiTiet(this->dsChiTiet);
 }
 
 bool DonHang::coTheHuy() const{
@@ -46,20 +45,20 @@ bool DonHang::coTheHuy() const{
 }
 
 bool DonHang::canHoanKho() const {
-    return trangThai == TrangThaiDon::DaHuy && daGiuKho && !daHoanKho;
+    return this->trangThai == TrangThaiDon::DaHuy && this->daGiuKho && !this->daHoanKho;
 }
 
 bool DonHang::xacNhan(bool giuKhoThanhCong){
-    if (trangThai != TrangThaiDon::ChoXacNhan){
+    if (this->trangThai != TrangThaiDon::ChoXacNhan){
         return false;
     }
     if (giuKhoThanhCong){
-        daGiuKho = true;
+        this->daGiuKho = true;
     }
-    if (!daGiuKho || !thanhToan->coTheXacNhan()){
+    if (!this->daGiuKho || !this->thanhToan->coTheXacNhan()){
         return false;
     }
-    trangThai = TrangThaiDon::DangDongGoi;
+    this->trangThai = TrangThaiDon::DangDongGoi;
     return true;
 }
 
@@ -67,7 +66,7 @@ bool DonHang::danhDauHuy(){
     if (!coTheHuy()){
         return false;
     }
-    trangThai = TrangThaiDon::DaHuy;
+    this->trangThai = TrangThaiDon::DaHuy;
     return true;
 }
 
