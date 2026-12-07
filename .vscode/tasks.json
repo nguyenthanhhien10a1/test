@@ -9,7 +9,8 @@
                 "command": "C:/msys64/ucrt64/bin/g++.exe"
             },
             "args": [
-                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "-Igio_hang",
+                "-std=c++17", "-finput-charset=UTF-8", "-fexec-charset=UTF-8",
+                "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "-Igio_hang",
                 "src/main.cpp", "src/ChiTietDonHang.cpp", "src/DonHang.cpp",
                 "src/QuanLyDonHang.cpp", "src/QuyDinhHuyDon.cpp", "src/YeuCauHuyDon.cpp",
                 "src/ThanhToan.cpp", "src/ThanhToanCOD.cpp", "src/ThanhToanOnline.cpp",
@@ -38,7 +39,8 @@
                 "command": "C:/msys64/ucrt64/bin/g++.exe"
             },
             "args": [
-                "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "-Igio_hang",
+                "-std=c++17", "-finput-charset=UTF-8", "-fexec-charset=UTF-8",
+                "-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "-Igio_hang",
                 "tests/kiem_thu.cpp", "src/ChiTietDonHang.cpp", "src/DonHang.cpp",
                 "src/QuanLyDonHang.cpp", "src/QuyDinhHuyDon.cpp", "src/YeuCauHuyDon.cpp",
                 "src/ThanhToan.cpp", "src/ThanhToanCOD.cpp", "src/ThanhToanOnline.cpp",

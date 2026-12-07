@@ -59,17 +59,18 @@ const char* tenTrangThai(TrangThaiTien tt){
 
 void inThongTinDon(const DonHang& don){
     const auto& nhan = don.getnguoinhan();
-    cout << don.getmadon() << " | Khách " << don.getmakhach() << " | "
-         << tenTrangThai(don.gettrangthai()) << '\n'
-         << "Người nhận: " << nhan.hoTen << " | " << nhan.soDienThoai
+    cout << "Mã đơn: " << don.getmadon() << " | Mã khách: " << don.getmakhach() << '\n';
+    cout << "Trạng thái đơn hàng: " << tenTrangThai(don.gettrangthai()) << '\n';
+    cout << "Người nhận: " << nhan.hoTen << " | " << nhan.soDienThoai
          << " | " << nhan.diaChi << '\n';
     cout << "Mã giỏ hàng: " << don.getmagiohang() << '\n';
     for (const auto& ct : don.getchitiet()){
-        cout << "  " << ct.getmasp() << " - " << ct.gettensp() << " x " << ct.getsoluong()
-             << " @ " << ct.getdongia() << " VND\n";
+        cout << "  " << ct.getmasp() << " - " << ct.gettensp() << " | Số lượng: " << ct.getsoluong()
+             << " | Đơn giá: " << ct.getdongia() << " đồng\n";
     }
     const auto& tt = don.getthanhtoan();
-    cout << "Tổng: " << don.tinhTongTien() << " VND | Tiền: " << tenTrangThai(tt.gettrangthai()) << '\n';
+    cout << "Tổng tiền: " << don.tinhTongTien() << " đồng\n";
+    cout << "Trạng thái thanh toán: " << tenTrangThai(tt.gettrangthai()) << '\n';
     if (!tt.getmahoantien().empty()){
         cout << "Mã hoàn: " << tt.getmahoantien() << '\n';
     }
@@ -112,7 +113,7 @@ KQThu taoBanTinThu(const DonHang& don, PhuongThucThanhToan phuongThuc){
 
 bool xuLyVanHanh(QuanLyDonHang& quanLy, const DonHang& don, PhuongThucThanhToan phuongThuc){
     string chon;
-    if (!docDong("1. Đóng gói xong | 2. Chờ người giao hàng | 3. Đang giao | 4. Đã giao (COD kèm phiếu thu): ", chon)){
+    if (!docDong("1. Đóng gói xong | 2. Chờ người giao hàng | 3. Đang giao | 4. Đã giao (kèm phiếu thu nếu thanh toán khi nhận hàng): ", chon)){
         return false;
     }
     TrangThaiDon moi;
@@ -234,8 +235,9 @@ int main(int argc, char* argv[]){
                     cout << "Giỏ chưa đủ điều kiện đặt hàng. Chọn 11 để thêm sản phẩm.\n";
                     continue;
                 }
+                cout << "\n1. Thanh toán khi nhận hàng\n2. Chuyển khoản\n3. Ví điện tử\n";
                 string kenh;
-                if (!docDong("1. COD | 2. Chuyển khoản | 3. Ví điện tử: ", kenh)){
+                if (!docDong("Chọn cách thanh toán: ", kenh)){
                     break;
                 }
                 if (kenh != "1" && kenh != "2" && kenh != "3"){
