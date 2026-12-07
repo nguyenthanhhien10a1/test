@@ -1,5 +1,8 @@
 #pragma once
 
+#include "TiengViet.h"
+#include <iostream>
+
 #include "ChiTietDonHang.h"
 #include "ThanhToan.h"
 #include <memory>
@@ -56,6 +59,38 @@ public:
     }
     bool coTheHuy() const;
     bool canHoanKho() const;
+
+    const char* gettentrangthai() const{
+        switch (this->trangThai){
+        case TrangThaiDon::ChoXacNhan: return "Chờ xác nhận";
+        case TrangThaiDon::DangDongGoi: return "Đang đóng gói";
+        case TrangThaiDon::DongGoiXong: return "Đóng gói xong";
+        case TrangThaiDon::ChoShipper: return "Chờ người giao hàng";
+        case TrangThaiDon::DangGiao: return "Đang giao";
+        case TrangThaiDon::DaGiao: return "Đã giao";
+        case TrangThaiDon::DaHuy: return "Đã hủy";
+        }
+        return "Chưa xác định";
+    }
+
+    void Xuat() const{
+        batTiengViet();
+        cout << "Mã đơn: " << this->maDon << " | Mã khách: " << this->maKhach << '\n';
+        cout << "Trạng thái đơn hàng: " << this->gettentrangthai() << '\n';
+        cout << "Người nhận: " << this->nguoiNhan.hoTen << " | " << this->nguoiNhan.soDienThoai
+             << " | " << this->nguoiNhan.diaChi << '\n';
+        if (!this->maGioHang.empty()){
+            cout << "Mã giỏ hàng: " << this->maGioHang << '\n';
+        }
+        for (const ChiTietDonHang& dong : this->dsChiTiet){
+            dong.Xuat();
+        }
+        cout << "Tổng tiền: " << this->tinhTongTien() << " đồng\n";
+        this->thanhToan->Xuat();
+        if (this->canHoanKho()){
+            cout << "Chờ kho xác nhận hoàn hàng.\n";
+        }
+    }
 };
 
 }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "TiengViet.h"
+#include <iostream>
 #include <string>
 #include <vector>
 
@@ -19,6 +21,11 @@ public:
     bool kiemTraLyDo(const string& lyDo) const;
     int getsongayxet() const{
         return this->soNgayXet;
+    }
+
+    void Xuat() const{
+        batTiengViet();
+        cout << "Ngưỡng hủy: " << this->soLanToiDa << " lần trong " << this->soNgayXet << " ngày.\n";
     }
 };
 

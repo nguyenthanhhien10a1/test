@@ -37,6 +37,17 @@ public:
     bool ghiNhanHoanKho(const string& ma);
     int demLanHuyTrongKy(const string& kh, Time luc) const;
     bool canhBaoNguongHuy(const string& kh, Time luc) const;
+
+    void Xuat() const{
+        if (this->dsDon.empty()){
+            batTiengViet();
+            cout << "Chưa có đơn hàng.\n";
+            return;
+        }
+        for (const auto& muc : this->dsDon){
+            muc.second.Xuat();
+        }
+    }
 };
 
 }

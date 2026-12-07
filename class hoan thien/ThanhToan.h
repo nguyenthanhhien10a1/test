@@ -1,5 +1,8 @@
 #pragma once
 
+#include "TiengViet.h"
+#include <iostream>
+
 #include "KieuChung.h"
 #include <functional>
 
@@ -37,6 +40,26 @@ public:
     virtual bool ghiNhanThuTien(const KQThu& kq) = 0;
     virtual bool xuLyKhiHuy() = 0;
     virtual bool ghiNhanHoanTien(const KQHoan& kq);
+
+    const char* gettentrangthai() const{
+        switch (this->trangThai){
+        case TrangThaiTien::ChuaThu: return "Chưa thu";
+        case TrangThaiTien::DaThu: return "Đã thu";
+        case TrangThaiTien::DangHoan: return "Đang hoàn";
+        case TrangThaiTien::DaHoan: return "Đã hoàn";
+        case TrangThaiTien::DaHuy: return "Đã đóng khoản chưa thu";
+        }
+        return "Chưa xác định";
+    }
+
+    void Xuat() const{
+        batTiengViet();
+        cout << "Trạng thái thanh toán: " << this->gettentrangthai() << '\n';
+        string maHoan = this->getmahoantien();
+        if (!maHoan.empty()){
+            cout << "Mã hoàn: " << maHoan << '\n';
+        }
+    }
 };
 
 }

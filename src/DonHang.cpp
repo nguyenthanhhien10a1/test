@@ -36,8 +36,6 @@ DonHang::DonHang(string ma, string kh, NguoiNhan nh, DSCT ct, unique_ptr<ThanhTo
     }
 }
 
-Tien DonHang::tinhTongTien() const { return tinhTongChiTiet(dsChiTiet); }
-
 bool DonHang::coTheHuy() const {
     using TT = TrangThaiDon;
     return trangThai == TT::ChoXacNhan || trangThai == TT::DangDongGoi

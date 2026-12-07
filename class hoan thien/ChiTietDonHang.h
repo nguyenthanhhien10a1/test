@@ -1,5 +1,8 @@
 #pragma once
 
+#include "TiengViet.h"
+#include <iostream>
+
 #include "KieuChung.h"
 #include <vector>
 
@@ -30,6 +33,13 @@ public:
         return this->donGiaLucDat;
     }
     Tien tinhThanhTien() const;
+
+    void Xuat() const{
+        batTiengViet();
+        cout << this->maSP << " - " << this->tenSPLucDat
+             << " | Số lượng: " << this->soLuong
+             << " | Đơn giá: " << this->donGiaLucDat << " đồng\n";
+    }
 };
 
 using DSCT = vector<ChiTietDonHang>;
