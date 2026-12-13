@@ -1,4 +1,2 @@
-/quan_ly_don_hang
-/quan_ly_don_hang.exe
-/kiem_thu_don_hang
-/kiem_thu_don_hang.exe
+*.o
+*.exe
