@@ -63,6 +63,7 @@ public:
     const char* gettentrangthai() const{
         switch (this->trangThai){
         case TrangThaiDon::ChoXacNhan: return "Chờ xác nhận";
+        case TrangThaiDon::ChoDongGoi: return "Chờ đóng gói";
         case TrangThaiDon::DangDongGoi: return "Đang đóng gói";
         case TrangThaiDon::DongGoiXong: return "Đóng gói xong";
         case TrangThaiDon::ChoShipper: return "Chờ người giao hàng";

@@ -1,0 +1,27 @@
+{
+    "folders": [{ "path": "." }],
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Biên dịch và chạy hệ thống bán hàng",
+                "type": "process",
+                "command": "bash",
+                "args": ["-c", "bash build.sh && ./banhang.exe"],
+                "options": { "cwd": "${workspaceFolder}" },
+                "windows": {
+                    "command": "C:\\msys64\\usr\\bin\\bash.exe",
+                    "options": {
+                        "cwd": "${workspaceFolder}",
+                        "env": {
+                            "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+                        }
+                    }
+                },
+                "group": { "kind": "build", "isDefault": true },
+                "problemMatcher": ["$gcc"],
+                "presentation": { "focus": true, "clear": true }
+            }
+        ]
+    }
+}

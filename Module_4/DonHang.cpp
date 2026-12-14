@@ -36,7 +36,8 @@ DonHang::DonHang(string maDon, string maKhach, NguoiNhan nguoiNhan, DSCT dsChiTi
 }
 
 bool DonHang::coTheHuy() const{
-    return this->trangThai == TrangThaiDon::ChoXacNhan || this->trangThai == TrangThaiDon::DangDongGoi
+    return this->trangThai == TrangThaiDon::ChoXacNhan || this->trangThai == TrangThaiDon::ChoDongGoi
+        || this->trangThai == TrangThaiDon::DangDongGoi
         || this->trangThai == TrangThaiDon::DongGoiXong || this->trangThai == TrangThaiDon::ChoShipper;
 }
 
@@ -54,7 +55,7 @@ bool DonHang::xacNhan(bool giuKhoThanhCong){
     if (!this->daGiuKho || !this->thanhToan->coTheXacNhan()){
         return false;
     }
-    this->trangThai = TrangThaiDon::DangDongGoi;
+    this->trangThai = TrangThaiDon::ChoDongGoi;
     return true;
 }
 
@@ -75,6 +76,9 @@ bool DonHang::chuyenTrangThai(TrangThaiDon moi){
     }
     bool hopLe;
     switch (this->trangThai){
+    case TrangThaiDon::ChoDongGoi:
+        hopLe = (moi == TrangThaiDon::DangDongGoi);
+        break;
     case TrangThaiDon::DangDongGoi:
         hopLe = (moi == TrangThaiDon::DongGoiXong);
         break;

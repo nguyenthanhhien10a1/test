@@ -16,7 +16,7 @@ inline bool coNoiDung(const string& chuoi){
 }
 
 enum class TrangThaiDon {
-    ChoXacNhan, DangDongGoi, DongGoiXong, ChoShipper, DangGiao, DaGiao, DaHuy
+    ChoXacNhan, ChoDongGoi, DangDongGoi, DongGoiXong, ChoShipper, DangGiao, DaGiao, DaHuy
 };
 enum class TrangThaiTien { ChuaThu, DaThu, DangHoan, DaHoan, DaHuy };
 enum class KetQuaHuy { ChoXuLy, ChapNhan, TuChoi };
