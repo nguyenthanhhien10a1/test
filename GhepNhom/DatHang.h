@@ -1,8 +1,9 @@
 #pragma once
 
+// Phần 4 nạp windows.h trước khi phần 2 và 3 dùng namespace std.
+#include "../Module_4/TaoDonHang.h"
 #include "../Module_2/KhoHang.h"
 #include "../Module_3/KetNoiGioHang.h"
-#include "../Module_4/TaoDonHang.h"
 
 namespace ghepnhom {
 

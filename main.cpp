@@ -1,3 +1,11 @@
+// Nạp Windows trước các thư viện dùng namespace std để tránh trùng tên byte.
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 #include "GhepNhom/NhapLieu.h"
 #include <functional>
 #include <iomanip>
@@ -23,10 +31,6 @@
 #if defined(CO_DON_HANG) && __has_include("Module_5/OOP Do an module 5/donhang/DonHangService.h")
 #include "GhepNhom/MenuVanHanh.h"
 #define CO_VAN_HANH
-#endif
-
-#ifdef _WIN32
-#include <windows.h>
 #endif
 
 using namespace std;
