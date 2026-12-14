@@ -1,0 +1,7 @@
+{
+  "code-runner.runInTerminal": true,
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.executorMap": {
+    "cpp": "cd /d \"$workspaceRoot\" && g++ -std=c++17 -g -Wall -I . main.cpp common/*.cpp donhang/*.cpp donggoi/*.cpp vanchuyen/*.cpp thongke/*.cpp -o main.exe && main.exe"
+  }
+}
