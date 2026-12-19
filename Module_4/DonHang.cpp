@@ -1,5 +1,6 @@
 #include "DonHang.h"
 
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -16,10 +17,22 @@ bool soDienThoaiHopLe(const string& so){
 
 }
 
+Tien tinhTongThanhToan(const DSCT& chiTiet, Tien phiVanChuyen){
+    if (phiVanChuyen < 0){
+        throw invalid_argument("Phí vận chuyển không được âm");
+    }
+    Tien tienHang = tinhTongChiTiet(chiTiet);
+    if (phiVanChuyen > numeric_limits<Tien>::max() - tienHang){
+        throw overflow_error("Tổng thanh toán vượt phạm vi int64_t");
+    }
+    return tienHang + phiVanChuyen;
+}
+
 DonHang::DonHang(string maDon, string maKhach, NguoiNhan nguoiNhan, DSCT dsChiTiet,
-                 unique_ptr<ThanhToan> thanhToan, string maGioHang)
+                 unique_ptr<ThanhToan> thanhToan, string maGioHang, Tien phiVanChuyen)
     : maDon(move(maDon)), maKhach(move(maKhach)), maGioHang(move(maGioHang)),
-      nguoiNhan(move(nguoiNhan)), dsChiTiet(move(dsChiTiet)), thanhToan(move(thanhToan)){
+      nguoiNhan(move(nguoiNhan)), dsChiTiet(move(dsChiTiet)),
+      phiVanChuyen(phiVanChuyen), thanhToan(move(thanhToan)){
     if (!coNoiDung(this->maDon) || !coNoiDung(this->maKhach) || this->dsChiTiet.empty()){
         throw invalid_argument("Thiếu thông tin đơn hàng hoặc người nhận");
     }

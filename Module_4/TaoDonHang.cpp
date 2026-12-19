@@ -10,8 +10,8 @@ namespace banhang {
 
 string taoDonHang(QuanLyDonHang& quanLy, const string& maKhach, const NguoiNhan& nguoiNhan,
                   DSCT chiTiet, PhuongThucThanhToan phuongThuc, const CauHinhCuaHang& cauHinh,
-                  const string& maGioHang){
-    Tien tongTien = tinhTongChiTiet(chiTiet);
+                  const string& maGioHang, Tien phiVanChuyen){
+    Tien tongTien = tinhTongThanhToan(chiTiet, phiVanChuyen);
     string maDon = quanLy.taoMaDon();
     unique_ptr<ThanhToan> thanhToan;
     switch (phuongThuc){
@@ -29,7 +29,7 @@ string taoDonHang(QuanLyDonHang& quanLy, const string& maKhach, const NguoiNhan&
     default:
         throw invalid_argument("Phương thức thanh toán không hợp lệ");
     }
-    DonHang don(maDon, maKhach, nguoiNhan, move(chiTiet), move(thanhToan), maGioHang);
+    DonHang don(maDon, maKhach, nguoiNhan, move(chiTiet), move(thanhToan), maGioHang, phiVanChuyen);
     if (!quanLy.taoDon(move(don))){
         throw logic_error("Trùng mã đơn hàng");
     }

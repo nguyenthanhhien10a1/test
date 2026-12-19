@@ -11,6 +11,9 @@ namespace banhang {
 
 using namespace std;
 
+// Dùng chung khi báo giá trước khi đặt và khi tạo đơn.
+Tien tinhTongThanhToan(const DSCT& chiTiet, Tien phiVanChuyen);
+
 class DonHang {
     friend class QuanLyDonHang;
 
@@ -20,6 +23,7 @@ private:
     string maGioHang;
     NguoiNhan nguoiNhan;
     DSCT dsChiTiet;
+    Tien phiVanChuyen;
     unique_ptr<ThanhToan> thanhToan;
     TrangThaiDon trangThai = TrangThaiDon::ChoXacNhan;
     bool daGiuKho = false;
@@ -31,7 +35,7 @@ private:
 
 public:
     DonHang(string maDon, string maKhach, NguoiNhan nguoiNhan, DSCT dsChiTiet,
-            unique_ptr<ThanhToan> thanhToan, string maGioHang = {});
+            unique_ptr<ThanhToan> thanhToan, string maGioHang = {}, Tien phiVanChuyen = 0);
 
     string getmadon() const{
         return this->maDon;
@@ -54,8 +58,14 @@ public:
     const ThanhToan& getthanhtoan() const{
         return *this->thanhToan;
     }
-    Tien tinhTongTien() const{
+    Tien getphivanchuyen() const{
+        return this->phiVanChuyen;
+    }
+    Tien tinhTienHang() const{
         return tinhTongChiTiet(this->dsChiTiet);
+    }
+    Tien tinhTongTien() const{
+        return tinhTongThanhToan(this->dsChiTiet, this->phiVanChuyen);
     }
     bool coTheHuy() const;
     bool canHoanKho() const;
@@ -86,7 +96,9 @@ public:
         for (const ChiTietDonHang& dong : this->dsChiTiet){
             dong.Xuat();
         }
-        cout << "Tổng tiền: " << this->tinhTongTien() << " đồng\n";
+        cout << "Tiền hàng: " << this->tinhTienHang() << " đồng\n";
+        cout << "Phí vận chuyển: " << this->phiVanChuyen << " đồng\n";
+        cout << "Tổng thanh toán: " << this->tinhTongTien() << " đồng\n";
         this->thanhToan->Xuat();
         if (this->canHoanKho()){
             cout << "Chờ kho xác nhận hoàn hàng.\n";

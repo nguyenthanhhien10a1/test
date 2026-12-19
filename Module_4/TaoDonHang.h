@@ -15,6 +15,6 @@ struct CauHinhCuaHang {
 // Dữ liệu đầu vào đã thuộc phần đơn hàng, đơn giá tính bằng đồng.
 string taoDonHang(QuanLyDonHang& quanLy, const string& maKhach, const NguoiNhan& nguoiNhan,
                   DSCT chiTiet, PhuongThucThanhToan phuongThuc, const CauHinhCuaHang& cauHinh,
-                  const string& maGioHang = {});
+                  const string& maGioHang = {}, Tien phiVanChuyen = 0);
 
 }
